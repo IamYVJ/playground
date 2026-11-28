@@ -816,15 +816,11 @@
     .empty-state.show { display: block; }
     .empty-state .big { font-size: 1.15rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
-    /* ---------- Visitor counter (fine print under the grid) ---------- */
+    /* ---------- Visitor counter (sits in the footer) ---------- */
     /* Deliberately NO `display` property here: any display value would beat the [hidden]
        attribute's UA `display: none` and show a bare "—" to every visitor whose adblocker
-       eats the counter request. Visibility is controlled solely by toggling [hidden] in JS.
-       margin-top matches the grid's own 18px gap so it reads as the next line of content. */
+       eats the counter request. Visibility is controlled solely by toggling [hidden] in JS. */
     .visitor-counter {
-      margin: 18px 0 0;
-      text-align: center;
-      font-size: 0.85rem;
       color: var(--text-faint);
     }
     .visitor-count { font-variant-numeric: tabular-nums; }
@@ -953,16 +949,12 @@
       <div>Try a different search term or clear the active tags.</div>
     </div>
 
-    <!-- Sibling of #grid, never a child: sortByDate() re-appends every card into #grid,
-         which would shove a child counter to the front of the card grid. -->
-    <p class="visitor-counter" hidden>
-      <span id="visitor-count" class="visitor-count">—</span> visitors
-    </p>
   </main>
 
   <footer>
     <div class="wrap footer-inner">
       <span>Built &amp; maintained by <a href="https://iamyvj.github.io/" target="_blank" rel="noopener noreferrer">Yashvardhan Jain</a>.</span>
+      <span class="visitor-counter" hidden><span id="visitor-count" class="visitor-count">—</span> visitors</span>
       <span class="footer-links">
         <a href="https://github.com/IamYVJ" target="_blank" rel="noopener noreferrer">GitHub&nbsp;@IamYVJ</a>
         <a href="https://iamyvj.github.io/playground/">iamyvj.github.io/playground</a>
