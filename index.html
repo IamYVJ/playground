@@ -923,12 +923,12 @@
           <div class="sort-box" id="sort-box">
             <span class="sort-label" id="sort-label">Sort</span>
             <button type="button" id="sort" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-label sort-current">
-              <span id="sort-current">Newest</span>
+              <span id="sort-current">Most popular</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <ul class="sort-menu" id="sort-menu" role="listbox" aria-labelledby="sort-label" tabindex="-1" hidden>
-              <li role="option" data-value="newest" aria-selected="true">Newest</li>
-              <li role="option" data-value="views" aria-selected="false">Most visited</li>
+              <li role="option" data-value="views" aria-selected="true">Most popular</li>
+              <li role="option" data-value="newest" aria-selected="false">Newest</li>
             </ul>
           </div>
         </div>
@@ -1393,7 +1393,7 @@
       const START = '2026-01-01';
 
       // Memoised per card (the promise is stored on the element) so the lazy scroll-in load and
-      // the "Most visited" sort share one request. Always resolves; failure leaves views at 0.
+      // the "Most popular" sort share one request. Always resolves; failure leaves views at 0.
       const load = (card) => {
         if (card._viewsP) return card._viewsP;
         const box = card.querySelector('.card-views');
@@ -1424,10 +1424,11 @@
       allCards.forEach((c) => io.observe(c));
     }
 
-    // ---- Sort: newest first (default, the hard-coded date order) / most visited ----
+    // ---- Sort: most popular by visitors (default) / newest first (the hard-coded date order) ----
     // allCards is already in date order, so it doubles as the tie-break: Array.sort is stable,
-    // and projects with equal (or no) counts keep their newest-first order.
-    let sortMode = 'newest';
+    // and projects with equal (or no) counts keep their newest-first order. That also means a
+    // blocked or failed counter request just leaves the page in newest-first order.
+    let sortMode = 'views';
     async function applySort(mode) {
       sortMode = mode;
       if (mode === 'views') await loadAllCounts();   // counts load lazily, so fetch the rest first
@@ -1650,6 +1651,8 @@
     // read a null tag and silently return. Wait for parsing to finish instead.
     document.addEventListener('DOMContentLoaded', showVisitorCount);
     document.addEventListener('DOMContentLoaded', showCardCounts);
+    // Registered after showCardCounts so loadAllCounts is wired up before the default sort runs.
+    document.addEventListener('DOMContentLoaded', () => applySort(sortMode));
   </script>
 
   <script
