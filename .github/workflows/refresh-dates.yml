@@ -33,20 +33,29 @@ jobs:
         env:
           # Lifts the GitHub API rate limit from 60/hr (anonymous) to 1000/hr.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/refresh-dates.mjs
+        # --add appends a bare card (GitHub link, plus a Live link when Pages is enabled) for
+        # every unlisted repo. Descriptions are left empty for a human to fill in later.
+        run: node scripts/refresh-dates.mjs --add
 
-      - name: Commit refreshed dates
-        if: steps.refresh.outputs.stale-count != '0'
+      - name: Commit refreshed dates and new cards
+        if: steps.refresh.outputs.stale-count != '0' || steps.refresh.outputs.added-count != '0'
+        env:
+          ADDED_COUNT: ${{ steps.refresh.outputs.added-count }}
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html
+          if [ "$ADDED_COUNT" != '0' ]; then
+            MSG='Refresh project dates and add new repos from GitHub'
+          else
+            MSG='Refresh project dates from GitHub'
+          fi
           # `git diff --staged --quiet` exits 1 when there IS something staged, so this
           # guards against an empty commit if the script reported drift but wrote nothing.
           if git diff --staged --quiet; then
             echo 'Nothing staged; skipping commit.'
           else
-            git commit -m 'Refresh project dates from GitHub'
+            git commit -m "$MSG"
             git push
           fi
 
@@ -90,6 +99,7 @@ jobs:
         if: steps.refresh.outputs.new-count == '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ADDED_REPOS: ${{ steps.refresh.outputs.added-repos }}
         run: |
           set -euo pipefail
 
@@ -98,7 +108,15 @@ jobs:
           if [ -z "$EXISTING" ]; then
             echo 'No open new-repos issue; nothing to close.'
           else
-            gh issue close "$EXISTING" \
-              --comment 'Every repository listed here is now in `index.html` (or ignored). Closing automatically; a new issue opens if another unlisted repo turns up.'
+            # Printf, not a heredoc, for the same YAML-indentation reason as above.
+            if [ -n "$ADDED_REPOS" ]; then
+              COMMENT=$(printf '%s\n' \
+                'Added these as cards in `index.html` (links only). Add a description, tags and the right bucket (tools or games) when you get to it:' \
+                '' \
+                "${ADDED_REPOS}")
+            else
+              COMMENT='Every repository listed here is now in `index.html` (or ignored). Closing automatically; a new issue opens if another unlisted repo turns up.'
+            fi
+            gh issue close "$EXISTING" --comment "$COMMENT"
             echo "Closed issue #$EXISTING"
           fi

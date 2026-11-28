@@ -63,7 +63,63 @@ export function setDate(html, repo, date) {
   return html.replace(line, `$1${date}$3`);
 }
 
-/** Every non-fork repo the user owns, as { name, pushed, isFork, archived, hasPages }. */
+// GitHub's language names -> the short tags the cards already use (JS, TS, ...).
+const LANG_TAG = { JavaScript: 'JS', TypeScript: 'TS' };
+
+const quote = (s) => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+
+/** "my-cool_app" -> "My Cool App". Repos that already have capitals keep them (SecureKit). */
+function displayName(repo) {
+  if (/[A-Z]/.test(repo)) return repo;
+  return repo.split(/[-_.]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+
+/** One PROJECTS line for a repo that has no entry yet: links only, description left for a human. */
+export function formatEntry(repo) {
+  const tags = repo.language ? [LANG_TAG[repo.language] || repo.language] : [];
+  const parts = [
+    `name: ${quote(displayName(repo.name))}`,
+    `repo: ${quote(repo.name)}`,
+    `date: ${quote(repo.pushed)}`,
+    `description: ${quote(repo.description || '')}`,
+    `tags: [${tags.map(quote).join(', ')}]`
+  ];
+  if (!repo.hasPages) parts.push('noLive: true');
+  return `        { ${parts.join(', ')} }`;
+}
+
+// A best guess from the GitHub description, which on this account says "... Game" for games.
+// A human can move a card to the other bucket when they write its description.
+const bucketFor = (repo) => (/\bgames?\b/i.test(repo.description) ? 'games' : 'tools');
+
+// Each bucket ends where the next one starts. `both` is never auto-filled.
+const NEXT_BUCKET = { tools: 'games', games: 'both' };
+
+/**
+ * Append entries to the end of their bucket (`games` if the GitHub description says game,
+ * otherwise `tools`). Returns the new HTML. Tolerates CRLF checkouts and keeps the file's
+ * own line endings.
+ */
+export function addEntries(html, repos) {
+  for (const bucket of Object.keys(NEXT_BUCKET)) {
+    const mine = repos.filter(r => bucketFor(r) === bucket);
+    if (!mine.length) continue;
+
+    // `}` (optional comma) EOL, then the closing `],` of this bucket and the next bucket's opener.
+    const end = new RegExp(`\\}(,?)(\\r?\\n)( {6}\\],\\r?\\n {6}${NEXT_BUCKET[bucket]}: \\[)`);
+    const m = html.match(end);
+    if (!m) {
+      throw new Error(`Could not find the end of the \`${bucket}\` bucket in index.html. ` +
+        'If the literal was reformatted, update the pattern in addEntries (scripts/projects.mjs).');
+    }
+    const eol = m[2];
+    const lines = mine.map(formatEntry).join(`,${eol}`);
+    html = html.replace(end, `},${eol}${lines}${eol}$3`);
+  }
+  return html;
+}
+
+/** Every non-fork repo the user owns, as { name, pushed, isFork, archived, hasPages, language, description }. */
 export async function fetchRepos() {
   const headers = {
     'Accept': 'application/vnd.github+json',
@@ -87,6 +143,7 @@ export async function fetchRepos() {
       isFork: r.fork,
       archived: r.archived,
       hasPages: r.has_pages,
+      language: r.language || '',
       description: r.description || ''
     })));
     if (batch.length < 100) break;

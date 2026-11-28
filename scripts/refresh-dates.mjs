@@ -13,10 +13,13 @@
 // Writes `new-repos` and `stale-count` to $GITHUB_OUTPUT when running in Actions.
 
 import { writeFile, appendFile, readFile } from 'node:fs/promises';
-import { INDEX, readIndex, parseProjects, setDate, fetchRepos, ROOT } from './projects.mjs';
+import { INDEX, readIndex, parseProjects, setDate, addEntries, fetchRepos, ROOT } from './projects.mjs';
 import path from 'node:path';
 
 const checkOnly = process.argv.includes('--check');
+// --add: append a bare card (links only, empty description) for every unlisted repo instead
+// of just reporting it. The description is left for a human to write later.
+const addNew = process.argv.includes('--add') && !checkOnly;
 
 const { ignored } = JSON.parse(
   await readFile(path.join(ROOT, 'scripts', 'ignored-repos.json'), 'utf8')
@@ -49,10 +52,18 @@ for (const entry of entries) {
 }
 
 const listed = new Set(entries.map(e => e.repo.toLowerCase()));
-const newRepos = repos
+let newRepos = repos
   .filter(r => !r.isFork && !r.archived)
   .filter(r => !listed.has(r.name.toLowerCase()))
   .filter(r => !ignoredSet.has(r.name.toLowerCase()));
+
+// Once added they are listed, so they drop out of the "unlisted" report below.
+let added = [];
+if (addNew && newRepos.length) {
+  html = addEntries(html, newRepos);
+  added = newRepos;
+  newRepos = [];
+}
 
 // ---- Report ----
 if (stale.length) {
@@ -60,6 +71,13 @@ if (stale.length) {
   for (const s of stale) console.log(`  ${s.repo}: ${s.from} -> ${s.to}`);
 } else {
   console.log('All dates are current.');
+}
+
+if (added.length) {
+  console.log(`\nAdded ${added.length} new card(s) (links only; add a description, and move between tools and games if the guess is wrong):`);
+  for (const r of added) {
+    console.log(`  ${r.name} (pushed ${r.pushed}, ${r.hasPages ? 'Live + Code' : 'Code only'})`);
+  }
 }
 
 if (missing.length) {
@@ -75,7 +93,7 @@ if (newRepos.length) {
   console.log('\nAdd them to PROJECTS, or add them to scripts/ignored-repos.json to stop this notice.');
 }
 
-if (!checkOnly && stale.length) {
+if (!checkOnly && (stale.length || added.length)) {
   await writeFile(INDEX, html);
 }
 
@@ -84,8 +102,13 @@ if (process.env.GITHUB_OUTPUT) {
   const summary = newRepos
     .map(r => `- **${r.name}** — pushed ${r.pushed}, Pages ${r.hasPages ? 'enabled' : 'not enabled'}${r.description ? ` — ${r.description}` : ''}`)
     .join('\n');
+  const addedSummary = added
+    .map(r => `- **${r.name}** — ${r.hasPages ? 'Live + Code' : 'Code only'}`)
+    .join('\n');
   await appendFile(process.env.GITHUB_OUTPUT,
     `stale-count=${stale.length}\n` +
+    `added-count=${added.length}\n` +
+    `added-repos<<__EOF__\n${addedSummary}\n__EOF__\n` +
     `new-count=${newRepos.length}\n` +
     `new-repos<<__EOF__\n${summary}\n__EOF__\n`);
 }
