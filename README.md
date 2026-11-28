@@ -15,7 +15,22 @@ Features:
 - Light / dark theme toggle (remembers your choice, defaults to your system preference)
 - Live search and tag filtering across all projects
 - Responsive card grid that collapses to a single column on phones
-- Fully static and client-side — no backend, no tracking
+- Sort by most popular (default) or newest, using per-project visitor counts
+- An idea form in a popup, for people to suggest a game or tool
+- Fully static and client-side — no backend of its own
+
+## Third-party services
+
+The page makes these outside requests, and nothing else:
+
+- **[GoatCounter](https://www.goatcounter.com/)** (`yvj.goatcounter.com`) — a cookie-free pageview
+  count. The page also reads back per-project visitor totals for the footer count and the popularity
+  sort. If it is blocked, the counts are hidden and cards stay in newest-first order.
+- **[Web3Forms](https://web3forms.com/)** — receives the idea form and emails it to the owner. The
+  access key in `index.html` is public by design; it only routes mail. It is only contacted when
+  someone sends the form.
+- **[hCaptcha](https://www.hcaptcha.com/)** — the spam check on that form, loaded only when the popup
+  is opened. It must also be switched on for the key in the Web3Forms dashboard.
 
 ## Adding a project
 
@@ -68,14 +83,16 @@ node scripts/check-links.mjs            # verify every Code and Live URL resolve
 rate limit, which is strict on CI runners. Live links are probed over HTTP (only the Pages host
 can confirm a site is served) with retries on 429 and 5xx.
 
-`refresh-dates` also reports repositories that exist on GitHub but are missing from `PROJECTS`.
-Repos that should never be listed live in [`scripts/ignored-repos.json`](scripts/ignored-repos.json);
-forks and archived repos are skipped automatically.
+In CI the workflow runs `refresh-dates --add`, which also adds a bare card (name, GitHub link, a Live
+link when Pages is enabled, and the GitHub description) for every repository that exists on GitHub
+but is missing from `PROJECTS`. Write the real description afterwards. Repos that should never be
+listed live in [`scripts/ignored-repos.json`](scripts/ignored-repos.json); forks and archived repos
+are skipped automatically. Without `--add` the script only reports them.
 
 Both run in CI ([`.github/workflows`](.github/workflows)):
 
-- **Refresh project dates** — Mondays 06:00 UTC and on demand. Commits any date changes and
-  opens (or updates) a single issue listing unlisted repos.
+- **Refresh project dates** — Mondays 06:00 UTC, Fridays 22:00 IST, and on demand. Commits any date
+  changes and new cards, and closes the "Unlisted repos found" issue once nothing is unlisted.
 - **Check links** — on every push and PR touching `index.html` or `scripts/`, plus Mondays.
   Fails the build on a broken Code or Live URL.
 
