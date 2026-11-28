@@ -825,6 +825,33 @@
     }
     .visitor-count { font-variant-numeric: tabular-nums; }
 
+    /* ---------- Closing call-to-action ---------- */
+    .cta {
+      margin-top: 48px;
+      padding: 28px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .cta h2 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .cta p { margin: 0 auto 18px; max-width: 46ch; color: var(--text-muted); }
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s var(--ease);
+    }
+    .cta-link:hover { background: var(--accent-hover); }
+    .cta-link:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 3px; }
+    .cta-link svg { width: 18px; height: 18px; }
+
     /* ---------- Footer ---------- */
     footer {
       border-top: 1px solid var(--border);
@@ -949,6 +976,14 @@
       <div>Try a different search term or clear the active tags.</div>
     </div>
 
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Looking for a game or tool that isn&rsquo;t here?</h2>
+      <p>Have an idea you want to implement? Hit me up on LinkedIn and let&rsquo;s have a chat!</p>
+      <a class="cta-link" href="https://www.linkedin.com/in/yashvardhanjain-yvj" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span>Message me on LinkedIn</span>
+      </a>
+    </section>
   </main>
 
   <footer>
