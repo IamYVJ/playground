@@ -57,9 +57,9 @@ $g.DrawString('YVJ', $fLogo, [System.Drawing.Brushes]::White,
   (New-Object System.Drawing.RectangleF(90, 92, 104, 104)), $fmt)
 
 # --- wordmark beside the logo ---
-$fMark = New-Object System.Drawing.Font('Segoe UI', 21, [System.Drawing.FontStyle]::Bold, 'Pixel')
-$bMark = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#A1A1AA'))
-$g.DrawString('YVJ' + [char]0x2019 + 'S PLAYGROUND', $fMark, $bMark, 222, 126)
+$fMark = New-Object System.Drawing.Font('Segoe UI', 28, [System.Drawing.FontStyle]::Bold, 'Pixel')
+$bMark = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#E4E4E7'))
+$g.DrawString('YVJ' + [char]0x2019 + 's Playground', $fMark, $bMark, 220, 119)
 
 # --- headline ---
 $fTitle = New-Object System.Drawing.Font('Segoe UI', 62, [System.Drawing.FontStyle]::Bold, 'Pixel')
@@ -69,13 +69,48 @@ $g.DrawString('and games.', $fTitle, $bAccent, 82, 348)
 
 # --- subtitle ---
 $fSub = New-Object System.Drawing.Font('Segoe UI', 25, [System.Drawing.FontStyle]::Regular, 'Pixel')
-$bSub = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#A1A1AA'))
+$bSub = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#C4C4CC'))
 $g.DrawString('Free, static and open source.', $fSub, $bSub, 88, 462)
 
 # --- url footer ---
 $fUrl = New-Object System.Drawing.Font('Segoe UI', 22, [System.Drawing.FontStyle]::Bold, 'Pixel')
 $bUrl = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#F472B6'))
 $g.DrawString('iamyvj.github.io/playground', $fUrl, $bUrl, 88, 528)
+
+# --- right side: a stylised grid of project cards, so the image shows what the page is ---
+# Deliberately generic (no project names) so it never goes stale as repos come and go.
+$cardFill   = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#1C1C25'))
+$cardBorder = New-Object System.Drawing.Pen([System.Drawing.ColorTranslator]::FromHtml('#3B3B4A'), 1.5)
+$bLineHi    = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#F4F4F5'))
+$bLineLo    = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#4A4A5A'))
+$bPillA     = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(130, 99, 102, 241))
+$bPillB     = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(130, 219, 39, 119))
+$iconPairs  = @(
+  @('#6366F1', '#8B5CF6'), @('#DB2777', '#F472B6'), @('#0EA5E9', '#6366F1'),
+  @('#F59E0B', '#DB2777'), @('#10B981', '#0EA5E9'), @('#8B5CF6', '#DB2777'))
+
+$cw = 226; $ch = 132; $gap = 22; $x0 = 652; $y0 = 92
+for ($i = 0; $i -lt 6; $i++) {
+  $col = [math]::Floor($i / 3); $row = $i % 3
+  $x = $x0 + $col * ($cw + $gap)
+  $y = $y0 + $row * ($ch + $gap) + $col * 34     # second column sits lower, for rhythm
+  $card = New-RoundRect $x $y $cw $ch 18
+  $g.FillPath($cardFill, $card); $g.DrawPath($cardBorder, $card)
+
+  $ic = New-RoundRect ($x + 20) ($y + 20) 34 34 10
+  $igb = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
+    (New-Object System.Drawing.Point(($x + 20), ($y + 20))),
+    (New-Object System.Drawing.Point(($x + 54), ($y + 54))),
+    [System.Drawing.ColorTranslator]::FromHtml($iconPairs[$i][0]),
+    [System.Drawing.ColorTranslator]::FromHtml($iconPairs[$i][1]))
+  $g.FillPath($igb, $ic)
+
+  $g.FillPath($bLineHi, (New-RoundRect ($x + 68) ($y + 26) 92 10 5))
+  $g.FillPath($bLineLo, (New-RoundRect ($x + 20) ($y + 72) ($cw - 40) 8 4))
+  $g.FillPath($bLineLo, (New-RoundRect ($x + 20) ($y + 90) ($cw - 90) 8 4))
+  $pill = if ($i % 2 -eq 0) { $bPillA } else { $bPillB }
+  $g.FillPath($pill, (New-RoundRect ($x + 20) ($y + 108) 46 12 6))
+}
 
 $out = Join-Path (Get-Location) 'og.png'
 $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
