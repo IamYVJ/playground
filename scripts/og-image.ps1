@@ -70,7 +70,7 @@ $g.DrawString('and games.', $fTitle, $bAccent, 82, 348)
 # --- subtitle ---
 $fSub = New-Object System.Drawing.Font('Segoe UI', 25, [System.Drawing.FontStyle]::Regular, 'Pixel')
 $bSub = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#A1A1AA'))
-$g.DrawString('Free, static and open source. Hosted on GitHub Pages.', $fSub, $bSub, 88, 462)
+$g.DrawString('Free, static and open source.', $fSub, $bSub, 88, 462)
 
 # --- url footer ---
 $fUrl = New-Object System.Drawing.Font('Segoe UI', 22, [System.Drawing.FontStyle]::Bold, 'Pixel')
