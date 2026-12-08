@@ -17,6 +17,7 @@ Features:
 - Responsive card grid that collapses to a single column on phones
 - Sort by most popular (default) or newest, using per-project visitor counts
 - An idea form in a popup, for people to suggest a game or tool
+- Installable as an app on phones and desktops (PWA), with an offline launcher
 - Fully static and client-side — no backend of its own
 
 ## Third-party services
@@ -55,6 +56,26 @@ Optional flags:
 - `pendingLive: true` — keeps the Live button but tells the link checker the Pages site is still
   deploying, so a 404 is a warning instead of a build failure. Remove it once the site is up; the
   checker reports when a flagged link starts resolving.
+
+## Installable app (PWA)
+
+The page installs as an app: an **Install** button appears where the browser supports it (Chrome
+and Edge on Android and desktop), and on iPhone and iPad it shows how to use **Share → Add to Home
+Screen** instead.
+
+- [`manifest.webmanifest`](manifest.webmanifest) sets `scope` to `/`, so every project on
+  `iamyvj.github.io` opens inside the app window rather than the browser. When running installed,
+  the cards' Live links open in place instead of in a new tab.
+- [`sw.js`](sw.js) caches the launcher so it opens offline. It is network-first, so online the app
+  always shows the live page (allowing for GitHub Pages' own 10-minute cache); on a connection
+  slower than 3 seconds it shows the saved copy and stores the fresh one for next time. It can only cover
+  `/playground/`: the games and tools themselves work offline only if their own repo ships a service
+  worker. Bump its `VERSION` only when the list of cached shell files changes.
+- The icons in [`icons/`](icons) are generated; rebuild them after changing the brand colours:
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/app-icons.ps1
+```
 
 ## Social preview
 
