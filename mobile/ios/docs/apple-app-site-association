@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.io.github.iamyvj.playground"],
+        "components": [
+          { "/": "/playground/privacy.html", "exclude": true, "comment": "Keep the privacy page in the browser" },
+          { "/": "/*/*", "comment": "Every project at /{repo}/" }
+        ]
+      }
+    ]
+  }
+}

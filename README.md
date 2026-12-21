@@ -69,6 +69,16 @@ project carries `name`, `repo`, `bucket` (`tools`, `games` or `both`), `descript
 `status`, `date`, `live` (null when `noLive`), `code`, `noLive`, `pendingLive` and `minAge`, with
 unset fields as `null` or `false`.
 
+## Mobile apps
+
+`mobile/android` is the Android app, a Trusted Web Activity made with Bubblewrap that opens this
+site full screen. `mobile/ios` is a native SwiftUI catalogue that reads `projects.json` and opens
+each project in a WebKit view. Each has its own README and its own workflow
+(`.github/workflows/android.yml`, `.github/workflows/ios.yml`), which run only when that folder
+changes, so site edits and the weekly date refresh never start an app build. The link checker,
+the date refresh and the service worker only look at `index.html` and the files it names, so the
+`mobile/` folder doesn't affect them.
+
 ## Installable app (PWA)
 
 The page installs as an app: an **Install** button appears where the browser supports it (Chrome

@@ -1,0 +1,93 @@
+name: iOS app
+
+# The iOS app lives in mobile/ios and bundles the repo's own projects.json (the app also
+# refreshes it from the live site at launch). Path filters keep site edits and the weekly date
+# refresh from starting macOS builds.
+#
+# Every push and pull request: compile for the simulator, unsigned, so broken Swift shows up
+# without any Apple account. Run the workflow by hand with "Upload to TestFlight" ticked to sign
+# and upload a build (needs the secrets below).
+#
+# Secrets for TestFlight:
+#   APPLE_TEAM_ID        10-character Team ID (developer.apple.com > Membership)
+#   ASC_KEY_ID           App Store Connect API key ID (Users and Access > Integrations)
+#   ASC_ISSUER_ID        issuer ID shown above the key list
+#   ASC_KEY_P8_BASE64    base64 of the downloaded AuthKey_XXXX.p8 (base64 -i AuthKey_XXXX.p8)
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/ios/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['mobile/ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      testflight:
+        description: Upload to TestFlight
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: mobile/ios
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      # App Store uploads must be built with Xcode 26 and the iOS 26 SDK (since 28 Apr 2026).
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '^26.0'
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build for the simulator (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project Playground.xcodeproj -scheme Playground -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 80
+
+  testflight:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.testflight
+    runs-on: macos-15
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '^26.0'
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: mobile/ios
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Write the App Store Connect key
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+
+      - name: Sign, build and upload to TestFlight
+        run: bundle exec fastlane beta

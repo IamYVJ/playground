@@ -1,0 +1,11 @@
+# Signing keys never go in the repo. CI reads the upload key from a GitHub secret.
+*.keystore
+*.jks
+*.p12
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.idsig
