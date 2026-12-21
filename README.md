@@ -33,6 +33,11 @@ The page makes these outside requests, and nothing else:
 - **[hCaptcha](https://www.hcaptcha.com/)** — the spam check on that form, loaded only when the popup
   is opened. It must also be switched on for the key in the Web3Forms dashboard.
 
+[`privacy.html`](privacy.html) is the public privacy page (linked from the footer). It covers these
+services plus the ones individual projects use (PeerJS multiplayer, Snapwall's Google Drive back end),
+and it is the policy URL the Android and iOS store listings point to. Update it when a project adds an
+outside service.
+
 ## Adding a project
 
 Project links are generated from a single data array near the top of the `<script>` in

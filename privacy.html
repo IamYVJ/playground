@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy — YVJ's Playground</title>
+  <meta name="description" content="What YVJ's Playground and its games and tools collect, which outside services they use, and why." />
+  <meta name="author" content="Yashvardhan Jain" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#6366F1" />
+  <link rel="canonical" href="https://iamyvj.github.io/playground/privacy.html" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%236366F1'/%3E%3Cstop%20offset='1'%20stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='url(%23g)'/%3E%3Ctext%20x='32'%20y='41'%20text-anchor='middle'%20font-family='Outfit,Segoe%20UI,Arial,sans-serif'%20font-size='21'%20font-weight='700'%20letter-spacing='0.5'%20fill='%23ffffff'%3EYVJ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Same theme key as index.html, applied before first paint so there is no flash. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('yvj-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+      } catch (e) { /* default light theme already set on <html> */ }
+    })();
+  </script>
+
+  <!-- A subset of index.html's tokens and rules. Keep the two in step if the palette changes. -->
+  <style>
+    :root {
+      --bg: #FAFAFB;
+      --bg-hero: radial-gradient(1200px 480px at 78% -10%, rgba(99, 102, 241, 0.10), transparent 60%),
+                 radial-gradient(900px 420px at 8% -20%, rgba(219, 39, 119, 0.06), transparent 55%);
+      --surface: #FFFFFF;
+      --surface-2: #F4F4F6;
+      --text: #18181B;
+      --text-muted: #6B7280;
+      --border: #E9E9EE;
+      --shadow-sm: 0 1px 2px rgba(17, 17, 26, 0.04), 0 1px 3px rgba(17, 17, 26, 0.05);
+      --accent: #6366F1;
+      --accent-games: #DB2777;
+      --on-accent: #FFFFFF;
+      --radius-lg: 16px;
+      --radius-sm: 8px;
+      --maxw: 760px;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    [data-theme="dark"] {
+      --bg: #0E0E12;
+      --bg-hero: radial-gradient(1200px 480px at 78% -10%, rgba(129, 140, 248, 0.14), transparent 60%),
+                 radial-gradient(900px 420px at 8% -20%, rgba(244, 114, 182, 0.08), transparent 55%);
+      --surface: #17171C;
+      --surface-2: #1F1F26;
+      --text: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border: #27272E;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+      --accent: #818CF8;
+      --accent-games: #F472B6;
+      --on-accent: #0E0E12;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      background: var(--bg-hero);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0 34px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: grid; place-items: center;
+      color: var(--on-accent); font-weight: 700; font-size: 13px; letter-spacing: 0.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-games));
+      box-shadow: var(--shadow-sm);
+    }
+    .brand .brand-name { font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.14em; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; margin: 28px 0 6px; letter-spacing: -0.01em; }
+    .updated { color: var(--text-muted); margin: 0; }
+
+    main { padding: 26px 0 10px; }
+    h2 { font-size: 1.2rem; margin: 34px 0 8px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 4px 22px;
+      margin: 14px 0;
+    }
+    .card dl { margin: 0; }
+    .card dt { font-weight: 600; margin-top: 16px; }
+    .card dd { margin: 4px 0 16px; color: var(--text-muted); }
+    .card dd + dt { border-top: 1px solid var(--border); padding-top: 16px; }
+    ul { padding-left: 1.2em; }
+    li { margin: 4px 0; }
+    code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
+
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 40px; color: var(--text-muted); font-size: 0.9rem; }
+    footer a { color: var(--text); font-weight: 600; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 560px) { .wrap { padding: 0 18px; } .card { padding: 2px 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="YVJ's Playground — home">
+        <span class="logo" aria-hidden="true">YVJ</span>
+        <span class="brand-name">YVJ's&nbsp;Playground</span>
+      </a>
+      <h1>Privacy</h1>
+      <p class="updated">Last updated 21 December 2026</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p>
+      YVJ's Playground is a collection of small, free web apps and games by Yashvardhan Jain, hosted on
+      GitHub Pages at <code>iamyvj.github.io</code>. This page covers the playground launcher, every
+      game and tool it links to on that site, and the Playground apps for Android and iOS, which open
+      the same pages.
+    </p>
+    <p>
+      The short version: there are no accounts, no advertising, no cookies for tracking, and nothing is
+      sold. Most games and tools run entirely in your browser. A few features need an outside service to
+      work, and each one is listed below with what it receives.
+    </p>
+
+    <h2>What stays on your device</h2>
+    <p>
+      Settings such as the light or dark theme, game progress, scores and anything you type into a tool
+      are saved in your browser's own storage (<code>localStorage</code>, IndexedDB or the Cache API).
+      They are never sent to me. Clearing your browser or app data removes them. Files you open in a tool,
+      such as a PDF or an audio clip, are processed on your device and are not uploaded.
+    </p>
+
+    <h2>Outside services</h2>
+    <div class="card">
+      <dl>
+        <dt>GitHub Pages (hosting)</dt>
+        <dd>
+          Every page is served by GitHub. Like any web host, GitHub receives your IP address and browser
+          details when a page loads, and may keep them in server logs under the
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+        </dd>
+
+        <dt>GoatCounter (visitor counts)</dt>
+        <dd>
+          Page views are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>,
+          which sets no cookies and does not store IP addresses. It records the page path, referrer, screen
+          size, browser and an approximate country. The launcher also reads back the per-project totals to
+          show visitor counts and sort by popularity. If you block it, everything still works.
+        </dd>
+
+        <dt>Google Fonts</dt>
+        <dd>
+          The launcher and some projects load the Outfit typeface from Google Fonts, so Google receives
+          your IP address and browser details when the font is fetched. See
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+        </dd>
+
+        <dt>Web3Forms and hCaptcha (the "Share an idea" form)</dt>
+        <dd>
+          Only if you choose to send an idea: your name, the email address or phone number you give, and
+          your message go to <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">Web3Forms</a>,
+          which emails them to me. I use them only to reply to you. The spam check is
+          <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">hCaptcha</a>, which
+          loads only when you open the form and may collect device and interaction data to tell people from bots.
+        </dd>
+
+        <dt>PeerJS and unpkg.com (online multiplayer)</dt>
+        <dd>
+          Games that let you play with friends online use <a href="https://peerjs.com/" target="_blank" rel="noopener noreferrer">PeerJS</a>,
+          loaded from the <a href="https://unpkg.com/" target="_blank" rel="noopener noreferrer">unpkg.com</a> CDN. When
+          you host or join a room, your browser connects to PeerJS's free public signalling server, which sees
+          your IP address and a random room ID so it can introduce the players. After that, moves and chat go
+          directly between the players' browsers over WebRTC; where a direct link is not possible they may pass
+          through a relay (TURN) server. The other players' browsers can see your IP address, as with any
+          peer-to-peer connection. Playing alone or against the computer contacts none of these.
+        </dd>
+
+        <dt>Snapwall (event photo albums in Google Drive)</dt>
+        <dd>
+          Snapwall is the one project with a back end. A host signs in with Google and grants access only to
+          files Snapwall creates (the <code>drive.file</code> scope), so it cannot see anything else in their
+          Drive. Guests' photos and videos upload straight from their browser into the host's Drive; Snapwall
+          never keeps a copy. A small service on Cloudflare stores event settings, upload records and the
+          host's Google tokens (encrypted). Location data is stripped from photos before upload unless the host
+          turns that off. The host can delete an event or disconnect Google at any time, which revokes access
+          and erases the account. Full details are in
+          <a href="https://github.com/IamYVJ/snapwall#how-privacy-works" target="_blank" rel="noopener noreferrer">Snapwall's README</a>.
+        </dd>
+      </dl>
+    </div>
+    <p>
+      A project may link out to another site, such as its source code on GitHub. Those sites have their
+      own policies.
+    </p>
+
+    <h2>The Android and iOS apps</h2>
+    <p>
+      The Playground apps show these same web pages and collect nothing extra of their own: no accounts,
+      no advertising identifiers and no analytics beyond the GoatCounter counts described above.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      The playground does not ask for anyone's age or personal details to play. The only personal
+      information it can receive is what someone types into the idea form. If you believe a child has sent
+      their details that way, contact me and I will delete them.
+    </p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>Block GoatCounter, or use your browser's tracking protection: nothing breaks.</li>
+      <li>Clear your browser or app data to remove saved progress and settings.</li>
+      <li>Ask me to delete an idea you sent, using the contact details below.</li>
+    </ul>
+
+    <h2>Changes and contact</h2>
+    <p>
+      If this page changes, the date at the top changes with it, and the full history is public in the
+      <a href="https://github.com/IamYVJ/playground/commits/main/privacy.html" target="_blank" rel="noopener noreferrer">playground repository</a>.
+      For any privacy question, open an issue on
+      <a href="https://github.com/IamYVJ/playground/issues" target="_blank" rel="noopener noreferrer">GitHub</a> or
+      <a href="https://www.linkedin.com/in/yashvardhanjain-yvj" target="_blank" rel="noopener noreferrer">message me on LinkedIn</a>.
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="./">&larr; Back to the playground</a>
+    </div>
+  </footer>
+</body>
+</html>
