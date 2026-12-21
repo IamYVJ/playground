@@ -56,6 +56,18 @@ Optional flags:
 - `pendingLive: true` — keeps the Live button but tells the link checker the Pages site is still
   deploying, so a 404 is a warning instead of a build failure. Remove it once the site is up; the
   checker reports when a flagged link starts resolving.
+- `minAge: 17` — an optional age rating (a whole number) for a project with mature themes. The
+  page ignores it; the Android and iOS apps use it to age-gate or hide that project.
+
+## projects.json
+
+`projects.json` is the `PROJECTS` table as JSON, served at
+https://iamyvj.github.io/playground/projects.json for the Android and iOS apps. It is generated, so
+edit `index.html`, not the JSON. `node scripts/refresh-dates.mjs` rebuilds it on every run (the
+weekly *Refresh project dates* workflow commits it), and `--check` fails if it is out of date. Each
+project carries `name`, `repo`, `bucket` (`tools`, `games` or `both`), `description`, `tags`,
+`status`, `date`, `live` (null when `noLive`), `code`, `noLive`, `pendingLive` and `minAge`, with
+unset fields as `null` or `false`.
 
 ## Installable app (PWA)
 

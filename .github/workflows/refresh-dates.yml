@@ -37,18 +37,23 @@ jobs:
         # every unlisted repo. Descriptions are left empty for a human to fill in later.
         run: node scripts/refresh-dates.mjs --add
 
-      - name: Commit refreshed dates and new cards
-        if: steps.refresh.outputs.stale-count != '0' || steps.refresh.outputs.added-count != '0'
+      # projects.json (the PROJECTS table as JSON, read by the Android and iOS apps) is rebuilt
+      # on every run, so a hand edit to a description also reaches the apps without a date change.
+      - name: Commit refreshed dates, new cards and projects.json
+        if: steps.refresh.outputs.stale-count != '0' || steps.refresh.outputs.added-count != '0' || steps.refresh.outputs.json-changed == 'true'
         env:
           ADDED_COUNT: ${{ steps.refresh.outputs.added-count }}
+          STALE_COUNT: ${{ steps.refresh.outputs.stale-count }}
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html
+          git add index.html projects.json
           if [ "$ADDED_COUNT" != '0' ]; then
             MSG='Refresh project dates and add new repos from GitHub'
-          else
+          elif [ "$STALE_COUNT" != '0' ]; then
             MSG='Refresh project dates from GitHub'
+          else
+            MSG='Regenerate projects.json from index.html'
           fi
           # `git diff --staged --quiet` exits 1 when there IS something staged, so this
           # guards against an empty commit if the script reported drift but wrote nothing.

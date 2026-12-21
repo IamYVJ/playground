@@ -5,12 +5,15 @@
 // treat it as text: the table is READ by evaluating the literal (robust against whitespace
 // and field order) but WRITTEN by a line-anchored replacement (preserves the hand alignment).
 
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const INDEX = path.join(ROOT, 'index.html');
+// Machine-readable copy of the PROJECTS table, served at /playground/projects.json for the
+// Android and iOS apps. Generated: never edit it by hand, edit PROJECTS in index.html.
+export const PROJECTS_JSON = path.join(ROOT, 'projects.json');
 
 export const GH_USER = 'IamYVJ';
 export const PAGES_HOST = 'iamyvj.github.io';
@@ -149,4 +152,46 @@ export async function fetchRepos() {
     if (batch.length < 100) break;
   }
   return out;
+}
+
+/**
+ * The PROJECTS table as the JSON the mobile apps read. Every field is always present (null or
+ * false when unset) so a strict decoder (Swift Codable, Kotlin) needs no optional handling.
+ * Entries keep the table's order; apps sort by `date` themselves, which keeps this file's diff
+ * down to the lines that really changed.
+ *
+ *   bucket       'tools' | 'games' | 'both' (both = listed under Tools AND Games)
+ *   status       'New' | 'WIP' | 'Beta' | null
+ *   live         Pages URL, or null when the repo has no live site (noLive)
+ *   pendingLive  true while the Pages site is still deploying (the link may 404)
+ *   minAge       optional age rating from the table (e.g. 17 for mature themes), else null
+ */
+export function buildProjectsJson(entries) {
+  const projects = entries.map((e) => ({
+    name: e.name,
+    repo: e.repo,
+    bucket: e.bucket,
+    description: e.description || '',
+    tags: Array.isArray(e.tags) ? e.tags : [],
+    status: e.status || null,
+    date: e.date,
+    live: e.noLive ? null : liveUrl(e.repo),
+    code: codeUrl(e.repo),
+    noLive: Boolean(e.noLive),
+    pendingLive: Boolean(e.pendingLive),
+    minAge: Number.isInteger(e.minAge) ? e.minAge : null
+  }));
+  // `updated` is the newest project date rather than the run time, so an unchanged table
+  // produces a byte-identical file and the workflow has nothing to commit.
+  const updated = projects.reduce((max, p) => (p.date > max ? p.date : max), '');
+  return JSON.stringify({ version: 1, updated, count: projects.length, projects }, null, 2) + '\n';
+}
+
+/** Write projects.json if its content changed. Returns true when the file was (re)written. */
+export async function writeProjectsJson(entries) {
+  const next = buildProjectsJson(entries);
+  const prev = await readFile(PROJECTS_JSON, 'utf8').catch(() => null);
+  if (prev === next) return false;
+  await writeFile(PROJECTS_JSON, next);
+  return true;
 }

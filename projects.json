@@ -1,0 +1,1261 @@
+{
+  "version": 1,
+  "updated": "2026-12-21",
+  "count": 72,
+  "projects": [
+    {
+      "name": "World Time",
+      "repo": "worldtime",
+      "bucket": "tools",
+      "description": "Easy world time navigator.",
+      "tags": [
+        "HTML",
+        "time-zones"
+      ],
+      "status": null,
+      "date": "2026-09-30",
+      "live": "https://iamyvj.github.io/worldtime/",
+      "code": "https://github.com/IamYVJ/worldtime",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Data Transformer",
+      "repo": "data-transformer",
+      "bucket": "tools",
+      "description": "Transform and reshape data between formats.",
+      "tags": [
+        "JS",
+        "data"
+      ],
+      "status": null,
+      "date": "2026-06-30",
+      "live": "https://iamyvj.github.io/data-transformer/",
+      "code": "https://github.com/IamYVJ/data-transformer",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "JSON Explorer",
+      "repo": "json-explorer",
+      "bucket": "tools",
+      "description": "Explore and navigate JSON as a tree.",
+      "tags": [
+        "JS",
+        "data",
+        "dev-tool"
+      ],
+      "status": null,
+      "date": "2026-06-30",
+      "live": "https://iamyvj.github.io/json-explorer/",
+      "code": "https://github.com/IamYVJ/json-explorer",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Sankey Studio",
+      "repo": "sankeystudio",
+      "bucket": "tools",
+      "description": "Sankey chart maker.",
+      "tags": [
+        "JS",
+        "dataviz"
+      ],
+      "status": null,
+      "date": "2026-06-11",
+      "live": "https://iamyvj.github.io/sankeystudio/",
+      "code": "https://github.com/IamYVJ/sankeystudio",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "SecureKit",
+      "repo": "SecureKit",
+      "bucket": "tools",
+      "description": "Secure PDF toolkit.",
+      "tags": [
+        "JS",
+        "PDF",
+        "privacy"
+      ],
+      "status": null,
+      "date": "2026-09-23",
+      "live": "https://iamyvj.github.io/SecureKit/",
+      "code": "https://github.com/IamYVJ/SecureKit",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Password Generator",
+      "repo": "password-generator",
+      "bucket": "tools",
+      "description": "Generate secure passwords.",
+      "tags": [
+        "CSS",
+        "security"
+      ],
+      "status": null,
+      "date": "2026-12-16",
+      "live": "https://iamyvj.github.io/password-generator/",
+      "code": "https://github.com/IamYVJ/password-generator",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Smart Code",
+      "repo": "smart-code",
+      "bucket": "tools",
+      "description": "Generate QR codes & barcodes.",
+      "tags": [
+        "JS",
+        "QR",
+        "barcode"
+      ],
+      "status": null,
+      "date": "2026-06-24",
+      "live": "https://iamyvj.github.io/smart-code/",
+      "code": "https://github.com/IamYVJ/smart-code",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "FixtureForge",
+      "repo": "FixtureForge",
+      "bucket": "tools",
+      "description": "Sports fixture generator.",
+      "tags": [
+        "HTML",
+        "sports"
+      ],
+      "status": null,
+      "date": "2026-03-28",
+      "live": "https://iamyvj.github.io/FixtureForge/",
+      "code": "https://github.com/IamYVJ/FixtureForge",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "PickleLog",
+      "repo": "picklelog",
+      "bucket": "tools",
+      "description": "Pickleball scoring.",
+      "tags": [
+        "JS",
+        "sports"
+      ],
+      "status": null,
+      "date": "2026-03-20",
+      "live": "https://iamyvj.github.io/picklelog/",
+      "code": "https://github.com/IamYVJ/picklelog",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Algorithm Visualizer",
+      "repo": "algorithm-visualizer",
+      "bucket": "tools",
+      "description": "Watch sorting, pathfinding & more algorithms run step by step.",
+      "tags": [
+        "JS",
+        "education",
+        "dataviz"
+      ],
+      "status": null,
+      "date": "2026-07-18",
+      "live": "https://iamyvj.github.io/algorithm-visualizer/",
+      "code": "https://github.com/IamYVJ/algorithm-visualizer",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "PlusOne",
+      "repo": "plusone",
+      "bucket": "tools",
+      "description": "A shared group tally — count anything, together.",
+      "tags": [
+        "TS",
+        "tracking"
+      ],
+      "status": null,
+      "date": "2026-07-27",
+      "live": "https://iamyvj.github.io/plusone/",
+      "code": "https://github.com/IamYVJ/plusone",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Amazon Order Stats",
+      "repo": "amazon_order_statistics",
+      "bucket": "tools",
+      "description": "Tally your Amazon order count and total spend — a local Python script.",
+      "tags": [
+        "Python",
+        "CLI",
+        "data"
+      ],
+      "status": null,
+      "date": "2026-09-20",
+      "live": null,
+      "code": "https://github.com/IamYVJ/amazon_order_statistics",
+      "noLive": true,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Palate",
+      "repo": "palate",
+      "bucket": "tools",
+      "description": "Your food memory — save recipes, track what you cook and what you liked.",
+      "tags": [
+        "JS",
+        "food",
+        "tracking"
+      ],
+      "status": null,
+      "date": "2026-10-09",
+      "live": "https://iamyvj.github.io/palate/",
+      "code": "https://github.com/IamYVJ/palate",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Gitfolio",
+      "repo": "gitfolio",
+      "bucket": "tools",
+      "description": "GitHub stats for any username — repos, commits, languages and more.",
+      "tags": [
+        "JS",
+        "dev-tool",
+        "data"
+      ],
+      "status": null,
+      "date": "2026-10-11",
+      "live": "https://iamyvj.github.io/gitfolio/",
+      "code": "https://github.com/IamYVJ/gitfolio",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "MastersVault",
+      "repo": "mastersvault",
+      "bucket": "tools",
+      "description": "Free, exam-realistic GMAT practice — mocks, section sets and revision notes.",
+      "tags": [
+        "TS",
+        "education"
+      ],
+      "status": null,
+      "date": "2026-12-09",
+      "live": "https://iamyvj.github.io/mastersvault/",
+      "code": "https://github.com/IamYVJ/mastersvault",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Audio Loft",
+      "repo": "audioloft",
+      "bucket": "tools",
+      "description": "Trim, split, join and layer audio in your browser — nothing is uploaded.",
+      "tags": [
+        "JS",
+        "audio"
+      ],
+      "status": null,
+      "date": "2026-11-16",
+      "live": "https://iamyvj.github.io/audioloft/",
+      "code": "https://github.com/IamYVJ/audioloft",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Snapwall",
+      "repo": "snapwall",
+      "bucket": "tools",
+      "description": "Shared event photo albums in your own Google Drive — guests add via QR code, no app.",
+      "tags": [
+        "TS",
+        "photos",
+        "privacy"
+      ],
+      "status": null,
+      "date": "2026-12-06",
+      "live": "https://iamyvj.github.io/snapwall/",
+      "code": "https://github.com/IamYVJ/snapwall",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Batkit",
+      "repo": "batkit",
+      "bucket": "tools",
+      "description": "One-click Windows .bat scripts — monitors off, audio switching, DNS flush and more.",
+      "tags": [
+        "HTML",
+        "Windows",
+        "utility"
+      ],
+      "status": null,
+      "date": "2026-10-17",
+      "live": "https://iamyvj.github.io/batkit/",
+      "code": "https://github.com/IamYVJ/batkit",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Flipdeck",
+      "repo": "flipdeck",
+      "bucket": "tools",
+      "description": "Private flashcards — make decks, study them offline, and save or load them as files.",
+      "tags": [
+        "JS",
+        "education",
+        "privacy"
+      ],
+      "status": null,
+      "date": "2026-12-09",
+      "live": "https://iamyvj.github.io/flipdeck/",
+      "code": "https://github.com/IamYVJ/flipdeck",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Self Atlas",
+      "repo": "selfatlas",
+      "bucket": "tools",
+      "description": "A personality test.",
+      "tags": [
+        "quiz"
+      ],
+      "status": null,
+      "date": "2026-11-10",
+      "live": null,
+      "code": "https://github.com/IamYVJ/selfatlas",
+      "noLive": true,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Starbond",
+      "repo": "starbond",
+      "bucket": "tools",
+      "description": "Astrological Bonds",
+      "tags": [],
+      "status": null,
+      "date": "2026-12-15",
+      "live": null,
+      "code": "https://github.com/IamYVJ/starbond",
+      "noLive": true,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Trupeer Signavio Bridge",
+      "repo": "trupeer-signavio-bridge",
+      "bucket": "tools",
+      "description": "Prototype: two-way SAP Signavio integration with BPMN generation and process variance analysis",
+      "tags": [
+        "TS"
+      ],
+      "status": null,
+      "date": "2026-12-13",
+      "live": "https://iamyvj.github.io/trupeer-signavio-bridge/",
+      "code": "https://github.com/IamYVJ/trupeer-signavio-bridge",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Parsely",
+      "repo": "parsely",
+      "bucket": "tools",
+      "description": "",
+      "tags": [
+        "Kotlin"
+      ],
+      "status": null,
+      "date": "2026-12-21",
+      "live": null,
+      "code": "https://github.com/IamYVJ/parsely",
+      "noLive": true,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Wardrobe",
+      "repo": "wardrobe",
+      "bucket": "tools",
+      "description": "Wardrobe",
+      "tags": [
+        "JS"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/wardrobe/",
+      "code": "https://github.com/IamYVJ/wardrobe",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Codenames",
+      "repo": "localcodenames",
+      "bucket": "games",
+      "description": "Codenames on your local network.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-09-30",
+      "live": "https://iamyvj.github.io/localcodenames/",
+      "code": "https://github.com/IamYVJ/localcodenames",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Fish Bowl",
+      "repo": "localfishbowl",
+      "bucket": "games",
+      "description": "Fish Bowl party game.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/localfishbowl/",
+      "code": "https://github.com/IamYVJ/localfishbowl",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Avalon",
+      "repo": "localavalon",
+      "bucket": "games",
+      "description": "Locally hosted Avalon.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-08-31",
+      "live": "https://iamyvj.github.io/localavalon/",
+      "code": "https://github.com/IamYVJ/localavalon",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Mafia",
+      "repo": "localmafia",
+      "bucket": "games",
+      "description": "Mafia on your local network.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/localmafia/",
+      "code": "https://github.com/IamYVJ/localmafia",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Secret Hitler",
+      "repo": "localsecrethitler",
+      "bucket": "games",
+      "description": "Local Secret Hitler.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-11-16",
+      "live": "https://iamyvj.github.io/localsecrethitler/",
+      "code": "https://github.com/IamYVJ/localsecrethitler",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Wavelength",
+      "repo": "Wavelength",
+      "bucket": "games",
+      "description": "Wavelength party game.",
+      "tags": [
+        "HTML",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/Wavelength/",
+      "code": "https://github.com/IamYVJ/Wavelength",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Gamut",
+      "repo": "gamut",
+      "bucket": "games",
+      "description": "Colour matching game.",
+      "tags": [
+        "JS",
+        "casual"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/gamut/",
+      "code": "https://github.com/IamYVJ/gamut",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "ProWordle",
+      "repo": "prowordle",
+      "bucket": "games",
+      "description": "Wordle Pro Plus.",
+      "tags": [
+        "word-game"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/prowordle/",
+      "code": "https://github.com/IamYVJ/prowordle",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Dicer",
+      "repo": "Dicer",
+      "bucket": "games",
+      "description": "Dice roller.",
+      "tags": [
+        "JS",
+        "utility-game"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/Dicer/",
+      "code": "https://github.com/IamYVJ/Dicer",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Tic Tac Toe",
+      "repo": "Game-TicTacToe",
+      "bucket": "games",
+      "description": "Classic tic-tac-toe.",
+      "tags": [
+        "JS",
+        "casual"
+      ],
+      "status": null,
+      "date": "2026-06-26",
+      "live": "https://iamyvj.github.io/Game-TicTacToe/",
+      "code": "https://github.com/IamYVJ/Game-TicTacToe",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Pig Game",
+      "repo": "Game-PigGame",
+      "bucket": "games",
+      "description": "Press-your-luck dice race to 100.",
+      "tags": [
+        "JS",
+        "casual"
+      ],
+      "status": null,
+      "date": "2026-06-26",
+      "live": "https://iamyvj.github.io/Game-PigGame/",
+      "code": "https://github.com/IamYVJ/Game-PigGame",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Guess the Number",
+      "repo": "Game-GuessTheNumber",
+      "bucket": "games",
+      "description": "Guess the secret number.",
+      "tags": [
+        "JS",
+        "casual"
+      ],
+      "status": null,
+      "date": "2026-06-26",
+      "live": "https://iamyvj.github.io/Game-GuessTheNumber/",
+      "code": "https://github.com/IamYVJ/Game-GuessTheNumber",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Retro Snake",
+      "repo": "retro-snake",
+      "bucket": "games",
+      "description": "Classic snake, retro style.",
+      "tags": [
+        "JS",
+        "arcade"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/retro-snake/",
+      "code": "https://github.com/IamYVJ/retro-snake",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Undercover",
+      "repo": "localundercover",
+      "bucket": "games",
+      "description": "Social deduction word party game for your local network.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/localundercover/",
+      "code": "https://github.com/IamYVJ/localundercover",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Local Taboo",
+      "repo": "localtaboo",
+      "bucket": "games",
+      "description": "Taboo word party game on your local network.",
+      "tags": [
+        "TS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/localtaboo/",
+      "code": "https://github.com/IamYVJ/localtaboo",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Sequence",
+      "repo": "sequence",
+      "bucket": "games",
+      "description": "Sequence — the five-in-a-row board & card game.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "local-network"
+      ],
+      "status": null,
+      "date": "2026-09-12",
+      "live": "https://iamyvj.github.io/sequence/",
+      "code": "https://github.com/IamYVJ/sequence",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "ChromaCode",
+      "repo": "chromacode",
+      "bucket": "games",
+      "description": "Crack the hidden colour code — a deduction puzzle.",
+      "tags": [
+        "JS",
+        "puzzle",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/chromacode/",
+      "code": "https://github.com/IamYVJ/chromacode",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Promptly",
+      "repo": "promptly",
+      "bucket": "games",
+      "description": "Act, draw & guess — party game for two teams on one phone.",
+      "tags": [
+        "JS",
+        "party",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-09-01",
+      "live": "https://iamyvj.github.io/promptly/",
+      "code": "https://github.com/IamYVJ/promptly",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Court Piece",
+      "repo": "courtpiece",
+      "bucket": "games",
+      "description": "Rang — 4-player trick-taking card game, hands stay on your own device.",
+      "tags": [
+        "JS",
+        "cards",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-10-04",
+      "live": "https://iamyvj.github.io/courtpiece/",
+      "code": "https://github.com/IamYVJ/courtpiece",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Reversi",
+      "repo": "reversi",
+      "bucket": "games",
+      "description": "Othello — hotseat, remote or against the bot.",
+      "tags": [
+        "JS",
+        "board-game",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-11-11",
+      "live": "https://iamyvj.github.io/reversi/",
+      "code": "https://github.com/IamYVJ/reversi",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Battlegrid",
+      "repo": "battlegrid",
+      "bucket": "games",
+      "description": "Battleship for two phones — no referee, provably fair.",
+      "tags": [
+        "JS",
+        "board-game",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-09-14",
+      "live": "https://iamyvj.github.io/battlegrid/",
+      "code": "https://github.com/IamYVJ/battlegrid",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Literature",
+      "repo": "literature",
+      "bucket": "games",
+      "description": "Collect the half-suits — Fish card game with bots.",
+      "tags": [
+        "JS",
+        "cards",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-09-30",
+      "live": "https://iamyvj.github.io/literature/",
+      "code": "https://github.com/IamYVJ/literature",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Judgement",
+      "repo": "judgement",
+      "bucket": "games",
+      "description": "Kachuful / Oh Hell — bid your tricks exactly, 3–7 players.",
+      "tags": [
+        "JS",
+        "cards",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-12-08",
+      "live": "https://iamyvj.github.io/judgement/",
+      "code": "https://github.com/IamYVJ/judgement",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Bluff",
+      "repo": "bluff",
+      "bucket": "games",
+      "description": "Cheat / I Doubt It — lie about your cards, call the liars.",
+      "tags": [
+        "JS",
+        "cards",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/bluff/",
+      "code": "https://github.com/IamYVJ/bluff",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "29",
+      "repo": "twentynine",
+      "bucket": "games",
+      "description": "Twenty-Nine — 4-player trick-taking card game with bidding.",
+      "tags": [
+        "JS",
+        "cards",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-10-06",
+      "live": "https://iamyvj.github.io/twentynine/",
+      "code": "https://github.com/IamYVJ/twentynine",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Five Stones",
+      "repo": "fivestones",
+      "bucket": "games",
+      "description": "Five-in-a-row board game — peer-to-peer, with a computer opponent.",
+      "tags": [
+        "JS",
+        "board-game",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/fivestones/",
+      "code": "https://github.com/IamYVJ/fivestones",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Brixuva",
+      "repo": "brixuva",
+      "bucket": "games",
+      "description": "Brick-breaker with varied levels, power-ups and 1–3 star ratings.",
+      "tags": [
+        "JS",
+        "arcade"
+      ],
+      "status": null,
+      "date": "2026-11-02",
+      "live": "https://iamyvj.github.io/brixuva/",
+      "code": "https://github.com/IamYVJ/brixuva",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Sudoku",
+      "repo": "sudoku",
+      "bucket": "games",
+      "description": "Clean Sudoku with four graded difficulties, pencil notes, hints and stats.",
+      "tags": [
+        "JS",
+        "puzzle"
+      ],
+      "status": null,
+      "date": "2026-11-20",
+      "live": "https://iamyvj.github.io/sudoku/",
+      "code": "https://github.com/IamYVJ/sudoku",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Squadgavel",
+      "repo": "squadgavel",
+      "bucket": "games",
+      "description": "Cricket player auction for friends — bid live, then the best XI wins.",
+      "tags": [
+        "JS",
+        "cricket",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/squadgavel/",
+      "code": "https://github.com/IamYVJ/squadgavel",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Outbid",
+      "repo": "outbid",
+      "bucket": "games",
+      "description": "Game-theory bidding — secret bids, highest unique wins, everyone pays.",
+      "tags": [
+        "JS",
+        "strategy",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/outbid/",
+      "code": "https://github.com/IamYVJ/outbid",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Waybill",
+      "repo": "waybill",
+      "bucket": "games",
+      "description": "Claim routes between stations and finish your secret waybills — against bots, on one screen, or online.",
+      "tags": [
+        "JS",
+        "strategy",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/waybill/",
+      "code": "https://github.com/IamYVJ/waybill",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Four in a Row",
+      "repo": "fourinarow",
+      "bucket": "games",
+      "description": "Drop discs and line up four — against a bot, on one screen, or a friend by code.",
+      "tags": [
+        "JS",
+        "strategy",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/fourinarow/",
+      "code": "https://github.com/IamYVJ/fourinarow",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Tessera",
+      "repo": "tessera",
+      "bucket": "games",
+      "description": "Draft coloured tiles and set them into your mosaic to score patterns.",
+      "tags": [
+        "JS",
+        "strategy",
+        "multiplayer"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/tessera/",
+      "code": "https://github.com/IamYVJ/tessera",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Guess Quest",
+      "repo": "guessquest",
+      "bucket": "games",
+      "description": "Two-player deduction — ask yes/no questions about a secret card and name it first.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "deduction"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/guessquest/",
+      "code": "https://github.com/IamYVJ/guessquest",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Draw & Guess",
+      "repo": "drawandguess",
+      "bucket": "games",
+      "description": "A team drawing party game — one phone draws, everyone watches live and shouts the word.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "party"
+      ],
+      "status": null,
+      "date": "2026-11-28",
+      "live": "https://iamyvj.github.io/drawandguess/",
+      "code": "https://github.com/IamYVJ/drawandguess",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Word Hunt",
+      "repo": "wordhunt",
+      "bucket": "games",
+      "description": "Trace letters through a shared grid to spell words — solo, or race friends peer to peer.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "word"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/wordhunt/",
+      "code": "https://github.com/IamYVJ/wordhunt",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Wild Cards",
+      "repo": "wildcards",
+      "bucket": "games",
+      "description": "Match by colour, number or symbol and empty your hand first — a multiplayer card game.",
+      "tags": [
+        "JS",
+        "multiplayer",
+        "cards"
+      ],
+      "status": null,
+      "date": "2026-11-20",
+      "live": "https://iamyvj.github.io/wildcards/",
+      "code": "https://github.com/IamYVJ/wildcards",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Pinball",
+      "repo": "pinball",
+      "bucket": "games",
+      "description": "An observatory-themed pinball table — bumpers, drop targets, surveys and ranks to climb.",
+      "tags": [
+        "JS",
+        "arcade"
+      ],
+      "status": null,
+      "date": "2026-11-29",
+      "live": "https://iamyvj.github.io/pinball/",
+      "code": "https://github.com/IamYVJ/pinball",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Rapid Roll",
+      "repo": "rapidroll",
+      "bucket": "games",
+      "description": "Drop down rising platforms and dodge the ceiling spikes — steer with buttons or tilt your phone.",
+      "tags": [
+        "JS",
+        "arcade"
+      ],
+      "status": null,
+      "date": "2026-11-29",
+      "live": "https://iamyvj.github.io/rapidroll/",
+      "code": "https://github.com/IamYVJ/rapidroll",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Solitaire",
+      "repo": "solitaire",
+      "bucket": "games",
+      "description": "Klondike patience — draw 1 or 3, unlimited undo, hints and shareable seeded deals.",
+      "tags": [
+        "JS",
+        "cards",
+        "puzzle"
+      ],
+      "status": null,
+      "date": "2026-11-29",
+      "live": "https://iamyvj.github.io/solitaire/",
+      "code": "https://github.com/IamYVJ/solitaire",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Spider Solitaire",
+      "repo": "spidersolitaire",
+      "bucket": "games",
+      "description": "Build King-to-Ace runs with one, two or four suits — undo, hints and replayable deals.",
+      "tags": [
+        "JS",
+        "cards",
+        "puzzle"
+      ],
+      "status": null,
+      "date": "2026-11-29",
+      "live": "https://iamyvj.github.io/spidersolitaire/",
+      "code": "https://github.com/IamYVJ/spidersolitaire",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Hearts",
+      "repo": "hearts",
+      "bucket": "games",
+      "description": "Dodge hearts and the queen of spades — or shoot the moon — against three bots.",
+      "tags": [
+        "JS",
+        "cards"
+      ],
+      "status": null,
+      "date": "2026-11-29",
+      "live": "https://iamyvj.github.io/hearts/",
+      "code": "https://github.com/IamYVJ/hearts",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Bounce",
+      "repo": "bounce",
+      "bucket": "games",
+      "description": "Collect every ring and find the exit — a modern mode and a retro inflate-and-deflate mode.",
+      "tags": [
+        "JS",
+        "arcade"
+      ],
+      "status": null,
+      "date": "2026-11-29",
+      "live": "https://iamyvj.github.io/bounce/",
+      "code": "https://github.com/IamYVJ/bounce",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Handcricket",
+      "repo": "handcricket",
+      "bucket": "games",
+      "description": "Hand Cricket Game",
+      "tags": [
+        "JS"
+      ],
+      "status": null,
+      "date": "2026-12-16",
+      "live": "https://iamyvj.github.io/handcricket/",
+      "code": "https://github.com/IamYVJ/handcricket",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Ludo",
+      "repo": "ludo",
+      "bucket": "games",
+      "description": "Ludo Game",
+      "tags": [
+        "JS"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/ludo/",
+      "code": "https://github.com/IamYVJ/ludo",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Lanlap",
+      "repo": "lanlap",
+      "bucket": "games",
+      "description": "lanlap game",
+      "tags": [
+        "JS"
+      ],
+      "status": null,
+      "date": "2026-12-18",
+      "live": "https://iamyvj.github.io/lanlap/",
+      "code": "https://github.com/IamYVJ/lanlap",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Count 21",
+      "repo": "count-21",
+      "bucket": "both",
+      "description": "Blackjack strategy & probability trainer.",
+      "tags": [
+        "JS",
+        "math",
+        "education"
+      ],
+      "status": null,
+      "date": "2026-07-01",
+      "live": "https://iamyvj.github.io/count-21/",
+      "code": "https://github.com/IamYVJ/count-21",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Roulette Odds",
+      "repo": "roulette-odds",
+      "bucket": "both",
+      "description": "Roulette probability & house-edge calculator.",
+      "tags": [
+        "JS",
+        "math",
+        "education"
+      ],
+      "status": null,
+      "date": "2026-07-07",
+      "live": "https://iamyvj.github.io/roulette-odds/",
+      "code": "https://github.com/IamYVJ/roulette-odds",
+      "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    }
+  ]
+}

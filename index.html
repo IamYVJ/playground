@@ -1150,6 +1150,8 @@
        The {repo} segment is case-sensitive in both URLs.
        Optional `status` renders a badge: "New" | "WIP" | "Beta".
        Optional `noLive: true` hides the Live button (repo with no Pages site).
+       Optional `minAge: 17` (a whole number) marks a project the mobile apps may age-gate or hide.
+       This table is also published as projects.json by scripts/refresh-dates.mjs.
 
        `date` is the repo's last-pushed date (YYYY-MM-DD), hard-coded on purpose.
        Cards render newest-first from this value at parse time — no network call.
