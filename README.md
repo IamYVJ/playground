@@ -34,7 +34,8 @@ The page makes these outside requests, and nothing else:
   is opened. It must also be switched on for the key in the Web3Forms dashboard.
 
 [`privacy.html`](privacy.html) is the public privacy page (linked from the footer). It covers these
-services plus the ones individual projects use (PeerJS multiplayer, Snapwall's Google Drive back end),
+services plus the ones individual projects use (PeerJS multiplayer, the self-hosted game server,
+Snapwall's Google Drive back end and a few others),
 and it is the policy URL the Android and iOS store listings point to. Update it when a project adds an
 outside service.
 

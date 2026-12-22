@@ -126,7 +126,7 @@
         <span class="brand-name">YVJ's&nbsp;Playground</span>
       </a>
       <h1>Privacy</h1>
-      <p class="updated">Last updated 21 December 2026</p>
+      <p class="updated">Last updated 22 December 2026</p>
     </div>
   </header>
 
@@ -138,17 +138,18 @@
       the same pages.
     </p>
     <p>
-      The short version: there are no accounts, no advertising, no cookies for tracking, and nothing is
-      sold. Most games and tools run entirely in your browser. A few features need an outside service to
-      work, and each one is listed below with what it receives.
+      The short version: you don't need an account to play, and there is no advertising, no cookies for
+      tracking, and nothing is sold. Most games and tools run entirely in your browser. A few features need
+      an outside service to work, and each one is listed below with what it receives.
     </p>
 
     <h2>What stays on your device</h2>
     <p>
       Settings such as the light or dark theme, game progress, scores and anything you type into a tool
       are saved in your browser's own storage (<code>localStorage</code>, IndexedDB or the Cache API).
-      They are never sent to me. Clearing your browser or app data removes them. Files you open in a tool,
-      such as a PDF or an audio clip, are processed on your device and are not uploaded.
+      They are not sent to me, apart from what is listed under the game server and the idea form below.
+      Clearing your browser or app data removes them. Files you open in a tool, such as a PDF or an audio
+      clip, are processed on your device and are not uploaded.
     </p>
 
     <h2>Outside services</h2>
@@ -190,15 +191,28 @@
           Games that let you play with friends online use <a href="https://peerjs.com/" target="_blank" rel="noopener noreferrer">PeerJS</a>,
           loaded from the <a href="https://unpkg.com/" target="_blank" rel="noopener noreferrer">unpkg.com</a> CDN. When
           you host or join a room, your browser connects to PeerJS's free public signalling server, which sees
-          your IP address and a random room ID so it can introduce the players. After that, moves and chat go
-          directly between the players' browsers over WebRTC; where a direct link is not possible they may pass
+          your IP address and a random room ID so it can introduce the players. After that, player names and moves
+          go directly between the players' browsers over WebRTC; where a direct link is not possible they may pass
           through a relay (TURN) server. The other players' browsers can see your IP address, as with any
           peer-to-peer connection. Playing alone or against the computer contacts none of these.
         </dd>
 
+        <dt>My game server (some online games)</dt>
+        <dd>
+          Sequence, Literature, Gamut, Wavelength, Local Avalon, Local Fish Bowl, Local Secret Hitler, Local
+          Taboo and Local Undercover can also run a room on a game server that I host. These games check
+          whether the server is available, so it can see your IP address before you join a room. If you play
+          in a room on it, it receives the names players type, their moves and scores, and in some games a
+          random ID that lets you rejoin. Rooms are kept in the server's memory and removed after they go
+          idle. For Sequence, Literature, Local Avalon and Local Fish Bowl, the server's log also records
+          player names and results. Local Avalon keeps past results for a room until the server restarts.
+          Sequence, Literature and Local Avalon can list open rooms that anyone may join, and Local Avalon's
+          list shows the host's name. You don't have to use your real name in any game.
+        </dd>
+
         <dt>Snapwall (event photo albums in Google Drive)</dt>
         <dd>
-          Snapwall is the one project with a back end. A host signs in with Google and grants access only to
+          A host signs in with Google and grants access only to
           files Snapwall creates (the <code>drive.file</code> scope), so it cannot see anything else in their
           Drive. Guests' photos and videos upload straight from their browser into the host's Drive; Snapwall
           never keeps a copy. A small service on Cloudflare stores event settings, upload records and the
@@ -206,6 +220,28 @@
           turns that off. The host can delete an event or disconnect Google at any time, which revokes access
           and erases the account. Full details are in
           <a href="https://github.com/IamYVJ/snapwall#how-privacy-works" target="_blank" rel="noopener noreferrer">Snapwall's README</a>.
+        </dd>
+
+        <dt>Open-Meteo, jsDelivr and Hugging Face (Wardrobe)</dt>
+        <dd>
+          If you tap "Use my location" in Wardrobe, your location, rounded to about a kilometre, goes to
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> to get the weather. Wardrobe's photo
+          features download code from jsDelivr and image models from Hugging Face, so both receive your IP
+          address and browser details. Your photos stay on your device.
+        </dd>
+
+        <dt>GitHub and a contributions service (Gitfolio)</dt>
+        <dd>
+          The GitHub username you look up goes to GitHub and to a separate service at
+          <code>jogruber.de</code> that returns the contribution chart. If you choose to sign in with a GitHub
+          access token, the token is sent only to GitHub.
+        </dd>
+
+        <dt>jsDelivr (Sankey Studio) and YouTube (Palate)</dt>
+        <dd>
+          Sankey Studio loads its chart code from jsDelivr. If you save a YouTube link with a recipe in
+          Palate, the video's picture loads from YouTube. Each one receives your IP address and browser
+          details.
         </dd>
       </dl>
     </div>
@@ -216,21 +252,23 @@
 
     <h2>The Android and iOS apps</h2>
     <p>
-      The Playground apps show these same web pages and collect nothing extra of their own: no accounts,
+      The Playground apps show these same web pages and collect nothing extra of their own: no app account,
       no advertising identifiers and no analytics beyond the GoatCounter counts described above.
     </p>
 
     <h2>Children</h2>
     <p>
-      The playground does not ask for anyone's age or personal details to play. The only personal
-      information it can receive is what someone types into the idea form. If you believe a child has sent
-      their details that way, contact me and I will delete them.
+      The playground does not ask for anyone's age or personal details to play. The personal
+      information I can receive is what someone types into the idea form, the player name and IP address used
+      with the game server, and the details of a person who hosts a Snapwall album. If you believe a child has
+      sent their details in any of these ways, contact me and I will delete them.
     </p>
 
     <h2>Your choices</h2>
     <ul>
       <li>Block GoatCounter, or use your browser's tracking protection: nothing breaks.</li>
       <li>Clear your browser or app data to remove saved progress and settings.</li>
+      <li>Use a nickname as your player name.</li>
       <li>Ask me to delete an idea you sent, using the contact details below.</li>
     </ul>
 
