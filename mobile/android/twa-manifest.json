@@ -12,7 +12,7 @@
   "navigationDividerColorDark": "#000000",
   "backgroundColor": "#FAFAFB",
   "enableNotifications": false,
-  "startUrl": "/playground/",
+  "startUrl": "/playground/?app=android",
   "iconUrl": "https://iamyvj.github.io/playground/icons/icon-512.png",
   "maskableIconUrl": "https://iamyvj.github.io/playground/icons/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,

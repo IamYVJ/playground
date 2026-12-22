@@ -9,7 +9,9 @@ the live site in Chrome, full screen, so every game and tool behaves exactly as 
 browser, and a new project shows up with no app update.
 
 - **Package ID:** `io.github.iamyvj.playground`
-- **Opens:** `https://iamyvj.github.io/playground/` (the whole `iamyvj.github.io` origin is trusted)
+- **Opens:** `https://iamyvj.github.io/playground/?app=android` (the whole `iamyvj.github.io` origin
+  is trusted). The `app=android` marker tells the page to leave out games too mature for the app's
+  rating; see "Mature games in the apps" in the [main README](../../README.md). Keep it in `startUrl`.
 - **Target API:** 36 (Android 16), as Google Play requires since 31 Aug 2026. Min API 24.
 
 The Gradle project is Bubblewrap's output, generated from `twa-manifest.json`. Change the manifest,

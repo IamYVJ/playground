@@ -502,7 +502,7 @@
       "code": "https://github.com/IamYVJ/localsecrethitler",
       "noLive": false,
       "pendingLive": false,
-      "minAge": null
+      "minAge": 16
     },
     {
       "name": "Wavelength",
@@ -1237,7 +1237,7 @@
       "code": "https://github.com/IamYVJ/count-21",
       "noLive": false,
       "pendingLive": false,
-      "minAge": null
+      "minAge": 18
     },
     {
       "name": "Roulette Odds",
@@ -1255,7 +1255,7 @@
       "code": "https://github.com/IamYVJ/roulette-odds",
       "noLive": false,
       "pendingLive": false,
-      "minAge": null
+      "minAge": 18
     }
   ]
 }

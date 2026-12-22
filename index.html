@@ -55,6 +55,30 @@
     })();
   </script>
 
+  <!-- Is this page inside the Android app? The app opens the live site, so the page has to be
+       told: the app's start address is ./?app=android (mobile/android/twa-manifest.json), and
+       Chrome also names the app as the referrer. The answer is kept in sessionStorage, which
+       lasts as the app moves between games and back but is separate from every ordinary Chrome
+       tab (localStorage is shared with Chrome, so it would hide games on the website too).
+       The marker then comes off the address, so it is never shared or counted as another page.
+       With storage blocked it stays on the address instead, so Back still finds it. -->
+  <script>
+    (function () {
+      var url = new URL(window.location.href);
+      var marked = url.searchParams.get('app') === 'android';
+      var inApp = marked || document.referrer.indexOf('android-app://io.github.iamyvj.playground') === 0;
+      try {
+        if (inApp) sessionStorage.setItem('yvj-app', 'android');
+        else inApp = sessionStorage.getItem('yvj-app') === 'android';
+        if (marked) {
+          url.searchParams.delete('app');
+          history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+        }
+      } catch (e) { /* storage blocked: see above */ }
+      if (inApp) document.documentElement.setAttribute('data-app', 'android');
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #FAFAFB;
@@ -363,6 +387,27 @@
       max-width: 56ch;
     }
 
+    /* A link, not a button: its address is a game picked in advance, so middle-click and
+       "open in new tab" work and no popup blocker gets in the way. */
+    .random-game {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 26px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .random-game[hidden] { display: none; }
+    .random-game:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .random-game:focus-visible { border-radius: var(--radius-pill); }
+    .random-game svg { width: 19px; height: 19px; }
+
     /* ---------- Controls (search + tags) ---------- */
     .controls {
       position: sticky;
@@ -421,6 +466,7 @@
       font-variant-numeric: tabular-nums;
     }
     .tab[aria-selected="true"] .tab-count { color: var(--accent); }
+    .tab svg { width: 14px; height: 14px; flex: 0 0 auto; }
 
     .search-row {
       display: flex;
@@ -643,6 +689,68 @@
     /* main.wrap beats the bare .wrap rule so the top/bottom padding actually applies. */
     main.wrap { padding-top: 30px; padding-bottom: 30px; }
 
+    /* ---------- Recently played ---------- */
+    /* No `display` on .recents, so the [hidden] attribute keeps working. */
+    .recents { margin-bottom: 24px; }
+    .recents-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .recents-head h2 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+    .recents-clear {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+    }
+    .recents-clear:hover { text-decoration: underline; }
+    /* One row that scrolls sideways. The padding leaves room for the focus outline, which
+       overflow would otherwise clip; the negative margin lines the row back up with the grid. */
+    .recents-list {
+      display: flex;
+      gap: 10px;
+      margin: 0 -5px;
+      padding: 5px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .recents-list li { flex: 0 0 auto; }
+    .recent {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.2s var(--ease);
+    }
+    .recent:hover { border-color: var(--accent); }
+    .recent:focus-visible { border-radius: var(--radius-pill); }
+    .recent::before {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .recent[data-cat~="games"] { --accent: var(--accent-games); }
+
+    .storage-note { margin: 0 0 18px; font-size: 0.88rem; color: var(--text-muted); }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -834,6 +942,19 @@
       border: 1px solid var(--border-strong);
     }
     .btn-code:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-fav {
+      flex: 0 0 44px;
+      padding: 0;
+      font: inherit;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+    .btn-fav svg { width: 18px; height: 18px; }
+    .btn-fav:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-fav[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+    .btn-fav[aria-pressed="true"] svg { fill: currentColor; }
 
     /* ---------- Empty state ---------- */
     .empty-state {
@@ -982,6 +1103,17 @@
       .search-row { flex-direction: column; align-items: stretch; }
       .search-box { flex: 0 0 auto; width: 100%; }
       .result-count { align-self: flex-end; }
+      /* Four tabs fit a phone only with the star standing in for the word "Favourites",
+         which stays in the page for screen readers. */
+      .tab { padding: 8px 11px; }
+      .tab[data-cat="favourites"] .tab-label {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .tab { position: relative; }
+    }
+    @media (max-width: 350px) {
+      .tab { padding: 8px 8px; gap: 5px; letter-spacing: 0.03em; }
     }
     /* On phones the wordmark plus four round buttons overflow and push the theme toggle off
        screen. The hero headline repeats the name right below, and the link keeps its
@@ -1037,6 +1169,11 @@
         <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> Yashvardhan Jain</span>
         <h1 class="hero-title">YVJ's <span class="accent">Playground</span></h1>
         <p class="hero-sub">Small web apps and games I build and host on GitHub Pages. Everything here is free, static, and open source — poke around.</p>
+        <!-- Hidden until the script has picked a game to point it at. -->
+        <a class="random-game" id="random-game" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"></path></svg>
+          <span>Play a random game</span>
+        </a>
       </div>
     </div>
   </header>
@@ -1047,6 +1184,7 @@
         <button class="tab" role="tab" type="button" data-cat="all" aria-selected="true" tabindex="0"><span class="tab-label">All</span><span class="tab-count"></span></button>
         <button class="tab" role="tab" type="button" data-cat="tools" aria-selected="false" tabindex="-1"><span class="tab-label">Tools</span><span class="tab-count"></span></button>
         <button class="tab" role="tab" type="button" data-cat="games" aria-selected="false" tabindex="-1"><span class="tab-label">Games</span><span class="tab-count"></span></button>
+        <button class="tab" role="tab" type="button" data-cat="favourites" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span class="tab-label">Favourites</span><span class="tab-count"></span></button>
       </div>
       <div class="search-row" role="search">
         <div class="search-box" id="search-box">
@@ -1080,11 +1218,21 @@
   </div>
 
   <main id="main" class="wrap" aria-label="Projects">
+    <section class="recents" id="recents" aria-labelledby="recents-title" hidden>
+      <div class="recents-head">
+        <h2 id="recents-title">Recently played</h2>
+        <button class="recents-clear" id="recents-clear" type="button" aria-label="Clear recently played">Clear</button>
+      </div>
+      <ul class="recents-list" id="recents-list" role="list"><!-- filled in below --></ul>
+    </section>
+
+    <p class="storage-note" id="storage-note" hidden>Your browser is blocking storage for this site, so favourites last only until you close this page.</p>
+
     <div class="grid" id="grid"></div>
 
     <div class="empty-state" id="empty-state" aria-live="polite">
-      <div class="big">No projects match your filters</div>
-      <div>Try a different search term or clear the active tags.</div>
+      <div class="big" id="empty-title">No projects match your filters</div>
+      <div id="empty-hint">Try a different search term or clear the active tags.</div>
     </div>
 
     <section class="cta" aria-labelledby="cta-title">
@@ -1151,7 +1299,9 @@
        The {repo} segment is case-sensitive in both URLs.
        Optional `status` renders a badge: "New" | "WIP" | "Beta".
        Optional `noLive: true` hides the Live button (repo with no Pages site).
-       Optional `minAge: 17` (a whole number) marks a project the mobile apps may age-gate or hide.
+       Optional `minAge: 18` (a whole number) marks a project with mature themes. The website
+       lists it as usual. The Android and iOS apps, both meant to be rated 13+, hide anything
+       above 13. Delete the field to show that project in both apps again.
        This table is also published as projects.json by scripts/refresh-dates.mjs.
 
        `date` is the repo's last-pushed date (YYYY-MM-DD), hard-coded on purpose.
@@ -1190,7 +1340,7 @@
         { name: 'Local Fish Bowl',     repo: 'localfishbowl',     date: '2026-09-01', description: 'Fish Bowl party game.',                         tags: ['JS', 'multiplayer', 'local-network'] },
         { name: 'Local Avalon',        repo: 'localavalon',       date: '2026-08-31', description: 'Locally hosted Avalon.',                        tags: ['JS', 'multiplayer', 'local-network'] },
         { name: 'Local Mafia',         repo: 'localmafia',        date: '2026-09-01', description: 'Mafia on your local network.',                  tags: ['JS', 'multiplayer', 'local-network'] },
-        { name: 'Local Secret Hitler', repo: 'localsecrethitler', date: '2026-11-16', description: 'Local Secret Hitler.',                          tags: ['JS', 'multiplayer', 'local-network'] },
+        { name: 'Local Secret Hitler', repo: 'localsecrethitler', date: '2026-11-16', description: 'Local Secret Hitler.',                          tags: ['JS', 'multiplayer', 'local-network'], minAge: 16 },
         { name: 'Wavelength',          repo: 'Wavelength',        date: '2026-09-01', description: 'Wavelength party game.',                        tags: ['HTML', 'multiplayer'] },
         { name: 'Gamut',               repo: 'gamut',             date: '2026-12-18', description: 'Colour matching game.',                         tags: ['JS', 'casual'] },
         { name: 'ProWordle',           repo: 'prowordle',         date: '2026-09-01', description: 'Wordle Pro Plus.',                              tags: ['word-game'] },
@@ -1234,10 +1384,17 @@
         { name: 'Lanlap', repo: 'lanlap', date: '2026-12-18', description: 'lanlap game', tags: ['JS'] }
       ],
       both: [
-        { name: 'Count 21',            repo: 'count-21',            date: '2026-07-01', description: 'Blackjack strategy & probability trainer.',     tags: ['JS', 'math', 'education'] },
-        { name: 'Roulette Odds',       repo: 'roulette-odds',       date: '2026-07-07', description: 'Roulette probability & house-edge calculator.', tags: ['JS', 'math', 'education'] }
+        { name: 'Count 21',            repo: 'count-21',            date: '2026-07-01', description: 'Blackjack strategy & probability trainer.',     tags: ['JS', 'math', 'education'], minAge: 18 },
+        { name: 'Roulette Odds',       repo: 'roulette-odds',       date: '2026-07-07', description: 'Roulette probability & house-edge calculator.', tags: ['JS', 'math', 'education'], minAge: 18 }
       ]
     };
+
+    // The Android app shows this same page, so games too mature for its store rating are left out
+    // here, and only there: see the marker script in <head>. iOS does the same in Swift
+    // (ProjectStore.appAgeRating). Set this to Infinity to show every game in the Android app.
+    const ANDROID_APP_AGE = 13;
+    const IN_ANDROID_APP = document.documentElement.dataset.app === 'android';
+    const isAllowed = (p) => !IN_ANDROID_APP || !(p.minAge > ANDROID_APP_AGE);
 
     // Flatten the buckets into one list, tagging each project with the categories it belongs to,
     // then order newest-first by the hard-coded `date`. ISO YYYY-MM-DD sorts correctly as a
@@ -1246,7 +1403,7 @@
       ...PROJECTS.tools.map(p => ({ ...p, cats: ['tools'] })),
       ...PROJECTS.games.map(p => ({ ...p, cats: ['games'] })),
       ...(PROJECTS.both || []).map(p => ({ ...p, cats: ['tools', 'games'] }))
-    ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    ].filter(isAllowed).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     const catCount = (cat) => ALL_PROJECTS.filter(p => p.cats.includes(cat)).length;
 
     const GH_USER = 'IamYVJ';          // repo URL — mixed case
@@ -1266,6 +1423,47 @@
 
     const GH_GLYPH = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>';
     const LIVE_GLYPH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>';
+
+    const STAR_GLYPH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg>';
+
+    // ---- Favourites and recently played ----
+    // Two lists of repo slugs in localStorage, so they stay on this device. A slug that this
+    // page doesn't list (a removed project, or one hidden in the Android app, which shares
+    // Chrome's storage) is skipped when drawing but kept in the list.
+    // If storage is blocked or full, the lists live in memory until the page closes.
+    const FAV_KEY = 'yvj-favourites';
+    const RECENT_KEY = 'yvj-recents';
+    const RECENT_MAX = 12;              // same as the iOS app
+    const memoryLists = {};
+    let storageBlocked = false;
+
+    function readList(key) {
+      if (!storageBlocked) {
+        let raw = null;
+        try { raw = localStorage.getItem(key); } catch (e) { storageBlocked = true; }
+        if (!storageBlocked) {
+          try {
+            const list = JSON.parse(raw);
+            return Array.isArray(list) ? list.filter(s => typeof s === 'string') : [];
+          } catch (e) { return []; }    // damaged value: start again
+        }
+      }
+      return memoryLists[key] || [];
+    }
+    function writeList(key, list) {
+      if (!storageBlocked) {
+        try { localStorage.setItem(key, JSON.stringify(list)); return; }
+        catch (e) {
+          // Carry both lists over, so blocked writes don't lose what could still be read.
+          [FAV_KEY, RECENT_KEY].forEach(k => { memoryLists[k] = readList(k); });
+          storageBlocked = true;
+        }
+      }
+      memoryLists[key] = list;
+    }
+
+    let favourites = new Set(readList(FAV_KEY));
+    const bySlug = new Map(ALL_PROJECTS.map(p => [p.repo, p]));
 
     function statusClass(status) {
       const k = String(status).toLowerCase();
@@ -1289,9 +1487,9 @@
       const liveBtn = item.noLive
         ? ''
         : INSTALLED
-          ? `<a class="btn btn-live" href="${live}"
+          ? `<a class="btn btn-live" href="${live}" data-play="${escapeHtml(item.repo)}"
              aria-label="Open ${escapeHtml(item.name)}">${LIVE_GLYPH}<span>Live</span></a>`
-          : `<a class="btn btn-live" href="${live}" target="_blank" rel="noopener noreferrer"
+          : `<a class="btn btn-live" href="${live}" data-play="${escapeHtml(item.repo)}" target="_blank" rel="noopener noreferrer"
              aria-label="Open ${escapeHtml(item.name)} live (opens in a new tab)">${LIVE_GLYPH}<span>Live</span></a>`;
 
       const article = document.createElement('article');
@@ -1318,6 +1516,8 @@
           ${liveBtn}
           <a class="btn btn-code" href="${code}" target="_blank" rel="noopener noreferrer"
              aria-label="View ${escapeHtml(item.name)} source on GitHub (opens in a new tab)">${GH_GLYPH}<span>Code</span></a>
+          <button class="btn btn-fav" type="button" title="Favourite" aria-pressed="${favourites.has(item.repo)}"
+             aria-label="Favourite ${escapeHtml(item.name)}">${STAR_GLYPH}</button>
         </div>`;
       return article;
     }
@@ -1393,6 +1593,11 @@
     const searchClear = document.getElementById('search-clear');
     const resultCount = document.getElementById('result-count');
     const emptyState = document.getElementById('empty-state');
+    const emptyTitle = document.getElementById('empty-title');
+    const emptyHint = document.getElementById('empty-hint');
+    const storageNote = document.getElementById('storage-note');
+    const recentsBox = document.getElementById('recents');
+    const recentsList = document.getElementById('recents-list');
 
     // `terms` is the query split into words; every term must appear somewhere in the card's
     // haystack (AND across terms, OR across fields). Matching each field separately instead
@@ -1415,19 +1620,32 @@
       let shown = 0;
 
       allCards.forEach(card => {
-        const catOk = currentCategory === 'all' || card.dataset.cat.split(' ').includes(currentCategory);
+        const catOk = currentCategory === 'all'
+          || (currentCategory === 'favourites'
+            ? favourites.has(card.dataset.repo)
+            : card.dataset.cat.split(' ').includes(currentCategory));
         const visible = catOk && cardMatches(card, terms);
         card.style.display = visible ? '' : 'none';
         if (visible) shown++;
       });
 
-      emptyState.classList.toggle('show', shown === 0);
-
-      const categoryTotal = currentCategory === 'all' ? TOTAL : catCount(currentCategory);
+      const categoryTotal = tabTotal(currentCategory);
       const filtering = query || activeTags.size > 0;
+      const noun = categoryTotal === 1 ? 'project' : 'projects';
       resultCount.textContent = filtering
-        ? `Showing ${shown} of ${categoryTotal} projects`
-        : `${categoryTotal} projects`;
+        ? `Showing ${shown} of ${categoryTotal} ${noun}`
+        : `${categoryTotal} ${noun}`;
+
+      const noFavourites = currentCategory === 'favourites' && categoryTotal === 0;
+      emptyTitle.textContent = noFavourites ? 'No favourites yet' : 'No projects match your filters';
+      emptyHint.textContent = noFavourites
+        ? 'Tap the star on any card and it will be waiting for you here.'
+        : 'Try a different search term or clear the active tags.';
+      emptyState.classList.toggle('show', shown === 0);
+      storageNote.hidden = !(storageBlocked && currentCategory === 'favourites');
+
+      // Recently played belongs to the plain front page; anything else is a search for something.
+      recentsBox.hidden = currentCategory !== 'all' || Boolean(filtering) || !recentsList.children.length;
     }
 
     searchInput.addEventListener('input', () => {
@@ -1441,13 +1659,20 @@
       searchInput.focus();
     });
 
-    // ---- Category tabs (All / Tools / Games) ----
+    // ---- Category tabs (All / Tools / Games / Favourites) ----
     let currentCategory = 'all';
     const tabButtons = Array.from(document.querySelectorAll('#tabs .tab'));
-    const TAB_TOTALS = { all: TOTAL, tools: catCount('tools'), games: catCount('games') };
-    tabButtons.forEach(btn => {
-      btn.querySelector('.tab-count').textContent = TAB_TOTALS[btn.dataset.cat];
-    });
+    function tabTotal(cat) {
+      if (cat === 'all') return TOTAL;
+      if (cat === 'favourites') return ALL_PROJECTS.filter(p => favourites.has(p.repo)).length;
+      return catCount(cat);
+    }
+    function updateTabCounts() {
+      tabButtons.forEach(btn => {
+        btn.querySelector('.tab-count').textContent = tabTotal(btn.dataset.cat);
+      });
+    }
+    updateTabCounts();
 
     function selectTab(cat, focus) {
       currentCategory = cat;
@@ -1470,6 +1695,117 @@
         else if (e.key === 'End') next = tabButtons.length - 1;
         if (next !== null) { e.preventDefault(); selectTab(tabButtons[next].dataset.cat, true); }
       });
+    });
+
+    // ---- Favourite stars ----
+    function syncFavourites() {
+      allCards.forEach(card => {
+        card.querySelector('.btn-fav').setAttribute('aria-pressed', String(favourites.has(card.dataset.repo)));
+      });
+      updateTabCounts();
+      applyFilters();
+    }
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-fav');
+      if (!btn) return;
+      const card = btn.closest('.card');
+      const repo = card.dataset.repo;
+      // Read again first: another tab may have changed the list since this page loaded.
+      const list = readList(FAV_KEY);
+      const removing = favourites.has(repo);
+      const next = list.filter(r => r !== repo);
+      if (!removing) next.push(repo);
+
+      // Unstarring inside Favourites removes the card, and keyboard focus with it, so pass
+      // focus to the next card's star, or to the tab once the list is empty.
+      let focusNext = null;
+      if (removing && currentCategory === 'favourites') {
+        const shown = Array.from(grid.children).filter(c => c.style.display !== 'none');
+        const i = shown.indexOf(card);
+        const neighbour = shown[i + 1] || shown[i - 1];
+        focusNext = neighbour ? neighbour.querySelector('.btn-fav') : tabButtons.find(b => b.dataset.cat === 'favourites');
+      }
+      writeList(FAV_KEY, next);
+      favourites = new Set(next);
+      syncFavourites();
+      if (focusNext) focusNext.focus();
+    });
+
+    // ---- Recently played ----
+    // Points a link at a project the way the cards' Live buttons do.
+    function setPlayLink(a, item) {
+      a.href = liveUrl(item.repo);
+      a.dataset.play = item.repo;
+      if (!INSTALLED) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    }
+    const newTabNote = INSTALLED ? '' : ' (opens in a new tab)';
+
+    function renderRecents() {
+      // Rebuilding the row would drop keyboard focus from a link inside it, so put it back.
+      const focused = recentsList.contains(document.activeElement) ? document.activeElement.dataset.play : null;
+      recentsList.textContent = '';
+      readList(RECENT_KEY).map(repo => bySlug.get(repo)).filter(p => p && !p.noLive).forEach(p => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'recent';
+        a.dataset.cat = p.cats.join(' ');
+        a.textContent = p.name;
+        a.setAttribute('aria-label', `${p.name}${newTabNote}`);
+        setPlayLink(a, p);
+        li.appendChild(a);
+        recentsList.appendChild(li);
+        if (p.repo === focused) a.focus();
+      });
+      applyFilters();
+    }
+
+    document.getElementById('recents-clear').addEventListener('click', () => {
+      writeList(RECENT_KEY, []);
+      renderRecents();
+      tabButtons.find(b => b.tabIndex === 0).focus();   // the Clear button has just disappeared
+    });
+
+    // ---- Random game ----
+    const randomLink = document.getElementById('random-game');
+    function rollRandomGame() {
+      const games = ALL_PROJECTS.filter(p => p.cats.includes('games') && !p.noLive && !p.pendingLive);
+      // Something they haven't just played, as long as that leaves a choice.
+      const skip = new Set([randomLink.dataset.play, ...readList(RECENT_KEY).slice(0, 5)]);
+      const fresh = games.filter(p => !skip.has(p.repo));
+      const pool = fresh.length ? fresh : games;
+      if (!pool.length) return;
+      setPlayLink(randomLink, pool[Math.floor(Math.random() * pool.length)]);
+      randomLink.setAttribute('aria-label', `Play a random game${newTabNote}`);
+      randomLink.hidden = false;
+    }
+
+    // Every link that opens a project carries data-play, so one listener notes them all.
+    // The row is redrawn when the page is next hidden or shown, not on the click, so the
+    // cards never jump under the pointer.
+    let recentsStale = false;
+    function notePlay(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;     // middle click opens a tab too
+      const a = e.target.closest('a[data-play]');
+      if (!a) return;
+      const repo = a.dataset.play;
+      writeList(RECENT_KEY, [repo, ...readList(RECENT_KEY).filter(r => r !== repo)].slice(0, RECENT_MAX));
+      recentsStale = true;
+      if (a === randomLink) setTimeout(rollRandomGame);        // after the browser has followed the link
+    }
+    document.addEventListener('click', notePlay);
+    document.addEventListener('auxclick', notePlay);
+
+    function refreshRecents() {
+      if (!recentsStale) return;
+      recentsStale = false;
+      renderRecents();
+    }
+    document.addEventListener('visibilitychange', refreshRecents);
+    window.addEventListener('pageshow', refreshRecents);       // Back, when the page was kept in memory
+    // Another tab changed a list (key is null when it cleared everything).
+    window.addEventListener('storage', (e) => {
+      if (e.key === FAV_KEY || e.key === null) { favourites = new Set(readList(FAV_KEY)); syncFavourites(); }
+      if (e.key === RECENT_KEY || e.key === null) renderRecents();
     });
 
     // ---- Theme toggle ----
@@ -2028,7 +2364,8 @@
 
     // ---- Init ----
     syncToggle();
-    applyFilters();
+    renderRecents();      // also runs applyFilters
+    rollRandomGame();
     // sortByDate();  // disabled — order now comes from the hard-coded dates (see above)
     // The beacon <script data-goatcounter> sits just before </body> — i.e. AFTER this inline
     // script — so the tag does not exist yet at this point in parsing. Calling directly would

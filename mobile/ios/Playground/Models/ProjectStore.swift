@@ -9,9 +9,10 @@ final class ProjectStore: ObservableObject {
     static let privacyURL = URL(string: "https://iamyvj.github.io/playground/privacy.html")!
     static let sourceURL = URL(string: "https://github.com/IamYVJ/playground")!
 
-    /// The app's own age rating. Projects whose minAge is above it stay hidden unless the
-    /// person turns on "Show games for older players" in Settings (App Review rule 4.7.5).
-    static let appAgeRating = 12
+    /// The app's own age rating, on Apple's 4+, 9+, 13+, 16+, 18+ scale. Projects whose
+    /// minAge is above it stay hidden unless the person turns on "Show games for older players"
+    /// in Settings (App Review rule 4.7.5).
+    static let appAgeRating = 13
 
     @Published private(set) var projects: [Project] = []
     @Published private(set) var catalogueDate = ""

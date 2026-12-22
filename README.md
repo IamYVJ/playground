@@ -14,6 +14,8 @@ Features:
 
 - Light / dark theme toggle (remembers your choice, defaults to your system preference)
 - Live search and tag filtering across all projects
+- Favourites: star any card to find it again under the Favourites tab
+- Recently played row, and a button that opens a random game
 - Responsive card grid that collapses to a single column on phones
 - Sort by most popular (default) or newest, using per-project visitor counts
 - An idea form in a popup, for people to suggest a game or tool
@@ -62,8 +64,16 @@ Optional flags:
 - `pendingLive: true` — keeps the Live button but tells the link checker the Pages site is still
   deploying, so a 404 is a warning instead of a build failure. Remove it once the site is up; the
   checker reports when a flagged link starts resolving.
-- `minAge: 17` — an optional age rating (a whole number) for a project with mature themes. The
-  page ignores it; the Android and iOS apps use it to age-gate or hide that project.
+- `minAge: 18` — an optional age rating (a whole number) for a project with mature themes. The
+  website lists the project as usual; the Android and iOS apps hide it. See
+  [Mature games in the apps](#mature-games-in-the-apps).
+
+## Favourites and recently played
+
+Both lists are kept in the visitor's own browser (`localStorage` keys `yvj-favourites` and
+`yvj-recents`, each a JSON array of repo slugs) and are never sent anywhere. Recently played holds
+the last 12 projects opened from this page. If the browser blocks storage, both work until the page
+is closed. The iOS app keeps its own separate lists.
 
 ## projects.json
 
@@ -84,6 +94,23 @@ each project in a WebKit view. Each has its own README and its own workflow
 changes, so site edits and the weekly date refresh never start an app build. The link checker,
 the date refresh and the service worker only look at `index.html` and the files it names, so the
 `mobile/` folder doesn't affect them.
+
+### Mature games in the apps
+
+Both apps are meant to be rated 13+, so they leave out projects whose `minAge` is above 13. The ages
+follow the stricter of the two stores: 18 for frequent simulated gambling (Count 21, Roulette Odds)
+and 16 for frequent mature themes (Local Secret Hitler). To show a project in both apps again,
+delete its `minAge` and rebuild `projects.json`; neither app needs an update.
+
+- **Android** shows this website, so the page has to know it is inside the app. The app starts at
+  `/playground/?app=android`; the page notes that in `sessionStorage`, which lasts while the app
+  moves between games and back, and takes it off the address. Ordinary Chrome tabs, even on the same
+  phone, still list everything. The limit is `ANDROID_APP_AGE` in `index.html`.
+- **iOS** filters `projects.json` itself (`appAgeRating` in `ProjectStore.swift`), with a setting to
+  show the hidden games.
+
+This hides the cards. It does not lock the pages: a link straight to a hidden game's own address
+still opens it, in a browser or in the Android app.
 
 ## Installable app (PWA)
 

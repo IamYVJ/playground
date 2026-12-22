@@ -14,7 +14,7 @@ WebKit view. Built and signed on GitHub Actions; no Mac needed.
   Snapwall opens in a Safari sheet too, because Google doesn't allow its sign-in in an embedded
   web view. No JavaScript bridge (App Review rule 4.7.2).
 - **Report a problem:** opens the project's GitHub issues page (rule 4.7).
-- **Age gate:** projects with `minAge` above 12 stay hidden until "Show games for older players"
+- **Age gate:** projects with `minAge` above 13 stay hidden until "Show games for older players"
   is turned on in Settings (rule 4.7.5).
 
 ## Layout

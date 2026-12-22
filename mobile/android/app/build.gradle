@@ -23,7 +23,7 @@ plugins {
 def twaManifest = [
     applicationId: 'io.github.iamyvj.playground',
     hostName: 'iamyvj.github.io', // The domain being opened in the TWA.
-    launchUrl: '/playground/', // The start path for the TWA. Must be relative to the domain.
+    launchUrl: '/playground/?app=android', // The start path for the TWA. Must be relative to the domain.
     name: 'YVJ\\\'s Playground', // The application name.
     launcherName: 'Playground', // The name shown on the Android Launcher.
     themeColor: '#6366F1', // The color used for the status bar.
