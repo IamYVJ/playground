@@ -1090,7 +1090,8 @@
       transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
     }
     .footer-inner a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .footer-links { display: inline-flex; gap: 18px; align-items: center; }
+    /* Must wrap: on one line these links are wider than a phone and make the whole page pan sideways. */
+    .footer-links { display: inline-flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 560px) {
