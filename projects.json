@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-26",
-  "count": 73,
+  "updated": "2026-12-29",
+  "count": 74,
   "projects": [
     {
       "name": "World Time",
@@ -293,7 +293,7 @@
         "privacy"
       ],
       "status": null,
-      "date": "2026-12-06",
+      "date": "2026-12-29",
       "live": "https://iamyvj.github.io/snapwall/",
       "code": "https://github.com/IamYVJ/snapwall",
       "noLive": false,
@@ -391,7 +391,7 @@
         "Kotlin"
       ],
       "status": null,
-      "date": "2026-12-26",
+      "date": "2026-12-28",
       "live": null,
       "code": "https://github.com/IamYVJ/parsely",
       "noLive": true,
@@ -411,6 +411,22 @@
       "live": "https://iamyvj.github.io/wardrobe/",
       "code": "https://github.com/IamYVJ/wardrobe",
       "noLive": false,
+      "pendingLive": false,
+      "minAge": null
+    },
+    {
+      "name": "Atlas Weighting Latency",
+      "repo": "atlas-weighting-latency",
+      "bucket": "tools",
+      "description": "Code and data: probe-, network- and user-weighted country latency estimates on RIPE Atlas",
+      "tags": [
+        "Python"
+      ],
+      "status": null,
+      "date": "2026-12-28",
+      "live": null,
+      "code": "https://github.com/IamYVJ/atlas-weighting-latency",
+      "noLive": true,
       "pendingLive": false,
       "minAge": null
     },
@@ -900,7 +916,7 @@
         "puzzle"
       ],
       "status": null,
-      "date": "2026-11-20",
+      "date": "2026-12-28",
       "live": "https://iamyvj.github.io/sudoku/",
       "code": "https://github.com/IamYVJ/sudoku",
       "noLive": false,
